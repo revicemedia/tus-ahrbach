@@ -427,6 +427,42 @@ export const pages: Page[] = [
         ],
       },
       {
+        id: 'cup-faq',
+        blockType: 'faq',
+        eyebrow: 'Fragen & Antworten',
+        title: 'Gut zu wissen',
+        items: [
+          {
+            question: 'Was kostet der Eintritt?',
+            answer: 'Freitag und Samstag ist der Eintritt **frei**. Am Sonntag (Frauen und Senioren) kostet er **3 €**.',
+          },
+          {
+            question: 'Gibt es Essen und Getränke?',
+            answer: 'Ja, an allen drei Tagen gibt es Getränke, Snacks und leichte Speisen vor Ort.',
+          },
+          {
+            question: 'Wo finde ich Spielplan und Ergebnisse?',
+            answer: 'Alle Spiele, Tore und Tabellen gibt es auf der Seite [Live & Spielplan](/verein/ahrbach-cup/live), während des Turniers automatisch aktuell. Die Gruppen werden Anfang Dezember ausgelost, danach stehen dort auch die Anstoßzeiten. Neuigkeiten gibt es zusätzlich auf [Instagram @ahrbachcup](https://www.instagram.com/ahrbachcup/).',
+          },
+          {
+            question: 'Wo wird gespielt und wo kann ich parken?',
+            answer: 'In den Kreissporthallen I und II, Von-Bodelschwingh-Straße 29, 56410 Montabaur. Die Parkplätze befinden sich direkt vor den Hallen. Mit der Bahn erreicht ihr Montabaur über den ICE-Bahnhof.',
+          },
+          {
+            question: 'Wann sollten wir als Team anreisen?',
+            answer: 'Bitte seid spätestens **45 Minuten vor eurem ersten Spiel** in der Halle und meldet euch bei der Turnierleitung. Die genauen Anstoßzeiten findet ihr nach der Auslosung auf der Seite [Live & Spielplan](/verein/ahrbach-cup/live).',
+          },
+          {
+            question: 'Kann sich mein Team noch anmelden?',
+            answer: 'Leider nein. Meldeschluss war der 13. November 2026, neue Teams können wir nicht mehr annehmen.',
+          },
+          {
+            question: 'Wie kann ich beim Turnier helfen?',
+            answer: 'Wir freuen uns über jede Hilfe, auch für ein paar Stunden: bei Auf- und Abbau, Turnierleitung, Kasse und Verpflegung. Schreib uns an [ahrbach-cup@tus-ahrbach.de](mailto:ahrbach-cup@tus-ahrbach.de?subject=Helfen%20beim%20Ahrbach-Cup).',
+          },
+        ],
+      },
+      {
         id: 'cup-kontakt',
         blockType: 'people',
         eyebrow: 'Kontakt',
