@@ -535,7 +535,8 @@ export const pages: Page[] = [
       },
       {
         id: 'mitglied-kontakt',
-        blockType: 'contact',
+        blockType: 'people',
+        tone: 'muted',
         eyebrow: 'Fragen?',
         title: 'Eure Ansprechpartner',
         text: 'Fragen zu Beiträgen, Kündigung oder Adressänderung beantwortet die Mitgliederverwaltung.',

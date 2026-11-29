@@ -318,8 +318,11 @@ export type PeopleBlock = BlockBase & {
   eyebrow?: string
   title: string
   text?: string
-  group: PersonGroup
-}
+  tone?: 'white' | 'muted'
+} & (
+    // entweder eine ganze Gruppe oder ausgewählte Personen-IDs in dieser Reihenfolge
+    { group: PersonGroup; people?: never } | { people: string[]; group?: never }
+  )
 
 export type FeeTableBlock = BlockBase & {
   blockType: 'feeTable'
