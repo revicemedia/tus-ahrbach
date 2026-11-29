@@ -308,7 +308,8 @@ export type CardsBlock = BlockBase & {
   title?: string
   text?: string
   columns?: 2 | 3 | 4
-  items: { title: string; text: string; icon?: IconName; href?: string; image?: Media; meta?: string }[]
+  // note: kurze Zusatzinfo am Fuß der Kachel, z. B. „Eintritt frei“
+  items: { title: string; text: string; icon?: IconName; href?: string; image?: Media; meta?: string; note?: string }[]
   tone?: 'white' | 'muted'
 }
 

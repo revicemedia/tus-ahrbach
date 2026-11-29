@@ -353,6 +353,7 @@ export const pages: Page[] = [
         image: media.cupAktion,
         facts: ['Anmeldephase beendet', 'Auslosung Anfang Dezember'],
         actions: [
+          { label: 'Live & Spielplan', href: '/verein/ahrbach-cup/live' },
           { label: 'Als Helfer melden', href: 'mailto:ahrbach-cup@tus-ahrbach.de?subject=Helfen%20beim%20Ahrbach-Cup' },
         ],
       },
@@ -371,12 +372,12 @@ export const pages: Page[] = [
         blockType: 'cards',
         eyebrow: 'Die Konkurrenzen',
         title: 'Drei Turniertage',
-        text: 'Die Gruppen werden Anfang Dezember ausgelost. Danach veröffentlichen wir hier die genauen Anstoßzeiten.',
+        text: 'Die Gruppen werden Anfang Dezember ausgelost. Danach veröffentlichen wir hier die genauen Anstoßzeiten. Getränke, Snacks und leichte Speisen gibt es an allen Tagen vor Ort.',
         columns: 3,
         items: [
-          { meta: 'Freitag, 8. Januar', title: 'D-Junioren & Alte Herren', text: 'Auftakt am Nachmittag mit den D-Junioren, abends die Alten Herren (auf Einladung).', icon: 'sports_soccer' },
-          { meta: 'Samstag, 9. Januar', title: 'Junioren-Tag', text: 'C-, B- und A-Junioren spielen den ganzen Tag um den Turniersieg.', icon: 'groups' },
-          { meta: 'Sonntag, 10. Januar', title: 'Frauen & Senioren', text: 'Am Vormittag die Frauen, ab Mittag das Seniorenturnier zum Abschluss.', icon: 'trophy' },
+          { meta: 'Freitag, 8. Januar', title: 'D-Junioren & Alte Herren', text: 'Auftakt am Nachmittag mit den D-Junioren, abends die Alten Herren (auf Einladung).', note: 'Eintritt frei', icon: 'sports_soccer' },
+          { meta: 'Samstag, 9. Januar', title: 'Junioren-Tag', text: 'C-, B- und A-Junioren spielen den ganzen Tag um den Turniersieg.', note: 'Eintritt frei', icon: 'groups' },
+          { meta: 'Sonntag, 10. Januar', title: 'Frauen & Senioren', text: 'Am Vormittag die Frauen, ab Mittag das Seniorenturnier zum Abschluss.', note: 'Eintritt 3 €', icon: 'trophy' },
         ],
       },
       {

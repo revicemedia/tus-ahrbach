@@ -17,7 +17,11 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return legacyRedirects;
+    return [
+      // Kurzadresse für QR-Codes und Durchsagen beim Ahrbach-Cup
+      { source: "/live", destination: "/verein/ahrbach-cup/live", permanent: false },
+      ...legacyRedirects,
+    ];
   },
 };
 

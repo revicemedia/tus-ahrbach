@@ -27,9 +27,14 @@ export default function Cards({ block }: { block: CardsBlock }) {
                 {item.href && <Icon name="arrow_forward" className="size-5 transition-transform group-hover:translate-x-1" />}
               </h3>
               <p className="mt-2 text-sm/6 text-slate-blue">{item.text}</p>
+              {item.note && (
+                <div className="mt-auto pt-6">
+                  <p className="border-t border-line pt-4 text-sm font-bold text-navy">{item.note}</p>
+                </div>
+              )}
             </>
           )
-          const classes = 'group block h-full border border-line bg-white p-6 transition-colors'
+          const classes = 'group flex h-full flex-col border border-line bg-white p-6 transition-colors'
           return (
             <li key={item.title}>
               {item.href ? (

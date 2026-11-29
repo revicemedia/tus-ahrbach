@@ -6,6 +6,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const url = (path: string) => new URL(path, site.url).toString()
   return [
     ...slugs.map((slug) => ({ url: url(`/${slug}`) })),
+    { url: url('/verein/ahrbach-cup/live') },
     ...departments.map((department) => ({ url: url(`/sport/${department.slug}`) })),
     ...groups.map((group) => ({ url: url(`/sport/${group.department}/${group.slug}`) })),
     ...posts.map((post) => ({ url: url(`/aktuelles/${post.slug}`), lastModified: post.date })),
