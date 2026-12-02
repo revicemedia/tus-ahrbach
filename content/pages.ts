@@ -26,10 +26,7 @@ export const pages: Page[] = [
           { ...media.fussballFrauenJubilaeum, focus: 'center 70%' },
           { ...media.elternKindTurnen, focus: 'center 35%' },
         ],
-        actions: [
-          { label: 'Sport finden', href: '/#abteilungen' },
-          { label: 'Mitglied werden', href: '/mitglied-werden' },
-        ],
+        actions: [{ label: 'Mitglied werden', href: '/mitglied-werden' }],
       },
       {
         id: 'start-stats',
@@ -59,6 +56,7 @@ export const pages: Page[] = [
         facts: ['Kreissporthallen Montabaur', 'Anmeldephase beendet'],
         image: media.fussballFinale,
         actions: [
+          { label: 'Live & Spielplan', href: '/verein/ahrbach-cup/live' },
           { label: 'Mehr zum Ahrbach-Cup', href: '/verein/ahrbach-cup' },
         ],
       },
