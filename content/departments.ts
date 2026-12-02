@@ -6,7 +6,7 @@ export const departments: Department[] = [
   {
     slug: 'fussball',
     name: 'Fußball',
-    icon: 'sports_soccer',
+    icon: 'soccer_player',
     tagline: 'Von den Bambini bis zu den Alten Herren, mit Frauen- und Mädchenfußball seit 1976.',
     image: media.fussballFinale,
     intro: [
