@@ -61,12 +61,12 @@ export default function TimelineReveal({ children }: { children: ReactNode }) {
   return (
     <ol ref={listRef} className="group/timeline relative max-w-4xl">
       {/* graue Linie und darüber die rote, die beim Scrollen wächst; Position = Mitte der Marker-Spalte */}
-      <span aria-hidden="true" className="absolute top-3.5 bottom-2 left-[calc(0.375rem-0.5px)] w-px bg-line sm:left-[calc(5rem+1.5rem+0.375rem-0.5px)]" />
+      <span aria-hidden="true" className="absolute top-3.5 bottom-2 left-[calc(0.375rem-0.5px)] w-px bg-line sm:left-[calc(var(--year-col)+1.5rem+0.375rem-0.5px)]" />
       <span
         ref={progressRef}
         aria-hidden="true"
         style={{ transform: 'scaleY(0)' }}
-        className="absolute top-3.5 bottom-2 left-[calc(0.375rem-0.5px)] hidden w-px origin-top bg-red group-data-ready/timeline:block sm:left-[calc(5rem+1.5rem+0.375rem-0.5px)]"
+        className="absolute top-3.5 bottom-2 left-[calc(0.375rem-0.5px)] hidden w-px origin-top bg-red group-data-ready/timeline:block sm:left-[calc(var(--year-col)+1.5rem+0.375rem-0.5px)]"
       />
       {children}
     </ol>

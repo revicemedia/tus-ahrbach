@@ -59,6 +59,8 @@ export const site: SiteSettings = {
         { label: 'Fußball', href: '/fussball' },
         { label: 'Handball', href: '/handball' },
         { label: 'Tanzen & Turnen', href: '/tanzen-turnen' },
+        { label: 'SG Ahrbach', href: '/fussball/sg-ahrbach' },
+        { label: 'JSG Wäller United', href: '/fussball/jsg-waeller-united' },
       ],
     },
     {

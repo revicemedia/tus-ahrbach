@@ -31,8 +31,15 @@ export default async function TeamView({ abteilung, team }: { abteilung: string;
   if (!group || !department) notFound()
   const siblings = (await getGroups(department.slug)).filter((other) => other.section === group.section && other.slug !== group.slug)
 
+  const partnership = department.partnerships?.find((entry) => entry.name === group.team)
+
   const facts = [
-    group.team && { label: 'Spielgemeinschaft', value: group.team },
+    group.team && {
+      label: 'Spielgemeinschaft',
+      value: group.team,
+      // eigene Unterseite der SG, sonst die Übersicht auf der Abteilungsseite
+      href: partnership && (partnership.href ?? `/${department.slug}#spielgemeinschaften`),
+    },
     group.league && { label: 'Spielklasse', value: group.league },
     group.ageLabel && { label: 'Alter', value: group.ageLabel },
     group.squads && { label: 'Mannschaften', value: `${group.squads} Teams` },
@@ -63,7 +70,15 @@ export default async function TeamView({ abteilung, team }: { abteilung: string;
                 {facts.map((fact) => (
                   <div key={fact.label}>
                     <dt className="text-xs font-semibold tracking-[0.15em] text-white/50 uppercase">{fact.label}</dt>
-                    <dd className="mt-1 font-semibold text-white">{fact.value}</dd>
+                    <dd className="mt-1 font-semibold text-white">
+                      {'href' in fact && fact.href ? (
+                        <Link href={fact.href} className="underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
+                          {fact.value}
+                        </Link>
+                      ) : (
+                        fact.value
+                      )}
+                    </dd>
                   </div>
                 ))}
               </dl>

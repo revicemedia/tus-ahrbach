@@ -63,7 +63,7 @@ export const news: NewsPost[] = [
     content: [
       { type: 'paragraph', text: 'Seit 1976 spielen beim TuS Ahrbach Frauen Fußball. Am 30. und 31. Mai 2026 haben wir das Jubiläum auf unserem Sportgelände gefeiert.' },
       { type: 'quote', text: '50 bewegte Jahre Frauenfußball: Als der TuS Ahrbach fast Deutscher Meister wurde.', cite: 'Westerwälder Zeitung, 30. Mai 2026' },
-      { type: 'paragraph', text: 'Heute spielen unsere Frauen als SG Ahrbach/Höhr-Grenzhausen in der Bezirksliga. Lust mitzuspielen? Alle Infos stehen auf der [Teamseite der Frauen](/fussball/frauen).' },
+      { type: 'paragraph', text: 'Heute spielen unsere Frauen als FSG Sportfreundinnen Ahrbach-Höhr-Grenzhausen in der Bezirksliga. Lust mitzuspielen? Alle Infos stehen auf der [Teamseite der Frauen](/fussball/frauen).' },
     ],
   },
   {

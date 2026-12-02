@@ -44,14 +44,29 @@ export type Department = {
   intro: RichText
   image: Media
   // Spielgemeinschaften und Kooperationen, in denen die Teams antreten
-  partnerships?: { name: string; description: string; link?: LinkItem }[]
+  partnerships?: Partnership[]
   // Personen-IDs der Abteilungsleitung (Sammlung people)
   leads: string[]
   // zusätzliche Blöcke unterhalb der Gruppenliste
   layout?: Block[]
 }
 
-export type AudienceKey = 'kinder' | 'jugend' | 'erwachsene'
+// Spielgemeinschaft einer Abteilung. Ihre Teams werden über Group.team === name zugeordnet.
+export type Partnership = {
+  name: string
+  // kurz: für wen, z. B. 'A- bis C-Jugend'
+  description: string
+  // ein, zwei Sätze zur Gemeinschaft
+  text?: string
+  // Partnervereine
+  clubs?: string[]
+  // eigene Unterseite, z. B. '/fussball/sg-ahrbach'
+  href?: string
+  // externer Link, z. B. Instagram
+  link?: LinkItem
+}
+
+export type AudienceKey ='kinder' | 'jugend' | 'erwachsene'
 
 export type Weekday = 'mo' | 'di' | 'mi' | 'do' | 'fr' | 'sa' | 'so'
 

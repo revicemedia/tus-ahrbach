@@ -24,6 +24,8 @@ async function resolve(segments: string[] = []): Promise<Route> {
   if (first && segments.length <= 2) {
     const departments = await getDepartments()
     if (departments.some((department) => department.slug === first)) {
+      // Eigene Seiten unter einer Abteilung, z. B. /fussball/sg-ahrbach, haben Vorrang vor Teams
+      if (second && (await getPage(segments.join('/')))) return { kind: 'page', slug: segments.join('/') }
       return second ? { kind: 'team', abteilung: first, team: second } : { kind: 'department', abteilung: first }
     }
   }

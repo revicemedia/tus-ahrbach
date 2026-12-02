@@ -10,7 +10,7 @@ import PersonCard from '@/components/people/PersonCard'
 import RichText from '@/components/RichText/RichText'
 import { Eyebrow, Section } from '@/components/ui/Section'
 import { getDepartment, getGroups, getPeople } from '@/lib/cms'
-import type { Group } from '@/lib/cms/types'
+import type { Group, Partnership } from '@/lib/cms/types'
 
 export async function departmentMetadata(abteilung: string): Promise<Metadata> {
   const department = await getDepartment(abteilung)
@@ -37,6 +37,12 @@ export default async function DepartmentView({ abteilung }: { abteilung: string 
     return list
   }, [])
 
+  // Spielgemeinschaften mit den Teams, die unter ihrem Namen spielen
+  const partnerships = (department.partnerships ?? []).map((partnership) => ({
+    partnership,
+    teams: groups.filter((group) => group.team === partnership.name),
+  }))
+
   return (
     <div data-bereich={department.slug}>
       <Hero
@@ -57,25 +63,6 @@ export default async function DepartmentView({ abteilung }: { abteilung: string 
           <div>
             <Eyebrow>Über die Abteilung</Eyebrow>
             <RichText content={department.intro} className="mt-4 text-lg/8" />
-            {department.partnerships && (
-              <div className="mt-10">
-                <h2 className="text-xs font-semibold tracking-[0.2em] text-red uppercase">Spielgemeinschaften</h2>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {department.partnerships.map((partnership) => (
-                    <li key={partnership.name} className="border border-line p-4">
-                      <p className="font-extrabold text-navy">{partnership.name}</p>
-                      <p className="mt-1 text-sm text-slate-blue">{partnership.description}</p>
-                      {partnership.link && (
-                        <a href={partnership.link.href} target="_blank" rel="noopener" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-red hover:text-navy">
-                          {partnership.link.label}
-                          <Icon name="open_in_new" className="size-4" />
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
           <aside>
             <h2 className="text-xs font-semibold tracking-[0.2em] text-red uppercase">Abteilungsleitung</h2>
@@ -101,6 +88,14 @@ export default async function DepartmentView({ abteilung }: { abteilung: string 
               </a>
             </li>
           ))}
+          {partnerships.length > 0 && (
+            <li className="shrink-0">
+              <a href="#spielgemeinschaften" className="block py-3 text-sm font-semibold whitespace-nowrap text-navy uppercase transition-colors hover:text-red">
+                Spielgemeinschaften
+                <span className="ml-1.5 text-slate-blue">{partnerships.length}</span>
+              </a>
+            </li>
+          )}
         </ul>
       </nav>
 
@@ -120,6 +115,25 @@ export default async function DepartmentView({ abteilung }: { abteilung: string 
           </section>
         ))}
       </div>
+
+      {partnerships.length > 0 && (
+        <section id="spielgemeinschaften" className="scroll-mt-32 border-t border-line">
+          <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
+            <Eyebrow>Gemeinsam stark</Eyebrow>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight uppercase">Spielgemeinschaften</h2>
+            <p className="mt-4 max-w-2xl text-base/7 text-slate-blue">
+              Damit jede Altersklasse eine Mannschaft hat, spielen viele Teams gemeinsam mit befreundeten Vereinen unter einem eigenen Namen.
+            </p>
+            <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {partnerships.map(({ partnership, teams }) => (
+                <li key={partnership.name}>
+                  <PartnershipCard partnership={partnership} teams={teams} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {department.layout && <RenderBlocks blocks={department.layout} />}
 
@@ -156,4 +170,49 @@ function sectionId(title: string) {
     .replace(/ö/g, 'oe')
     .replace(/ü/g, 'ue')
     .replace(/[^a-z0-9]+/g, '-')
+}
+
+function PartnershipCard({ partnership, teams }: { partnership: Partnership; teams: Group[] }) {
+  return (
+    <article className="flex h-full flex-col border border-line bg-white p-6">
+      <p className="text-xs font-semibold tracking-[0.15em] text-red uppercase">{partnership.description}</p>
+      <h3 className="mt-2 text-xl font-extrabold tracking-tight text-navy">{partnership.name}</h3>
+      {partnership.text && <p className="mt-3 text-sm/6 text-slate-blue">{partnership.text}</p>}
+      {partnership.clubs && (
+        <p className="mt-3 text-sm/6 text-slate-blue">
+          <span className="font-semibold text-navy">Mit:</span> {partnership.clubs.join(', ')}
+        </p>
+      )}
+      {teams.length > 0 && (
+        <ul aria-label={`Teams der ${partnership.name}`} className="mt-5 flex flex-wrap gap-2">
+          {teams.map((team) => (
+            <li key={team.slug}>
+              <Link
+                href={`/${team.department}/${team.slug}`}
+                className="block border border-navy/20 px-2.5 py-1 text-xs font-semibold text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white"
+              >
+                {team.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      {(partnership.href || partnership.link) && (
+        <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm font-semibold">
+          {partnership.href && (
+            <Link href={partnership.href} className="group inline-flex items-center gap-1 text-red hover:text-navy">
+              Mehr zur {partnership.name}
+              <Icon name="arrow_forward" className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          )}
+          {partnership.link && (
+            <a href={partnership.link.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-slate-blue hover:text-navy">
+              {partnership.link.label}
+              <Icon name="open_in_new" className="size-4" />
+            </a>
+          )}
+        </div>
+      )}
+    </article>
+  )
 }

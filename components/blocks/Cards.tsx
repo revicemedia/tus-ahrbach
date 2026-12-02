@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import Icon from '@/components/Icon/Icon'
 import { Section, SectionHeading } from '@/components/ui/Section'
@@ -14,6 +15,19 @@ export default function Cards({ block }: { block: CardsBlock }) {
         {block.items.map((item) => {
           const content = (
             <>
+              {/* optionales Foto randlos oben in der Kachel, z. B. Mannschaftsfoto */}
+              {item.image && (
+                <div className="relative -mx-6 -mt-6 mb-6 aspect-[3/2] overflow-hidden bg-navy">
+                  <Image
+                    src={item.image.url}
+                    alt={item.image.alt}
+                    fill
+                    sizes={`(min-width: 1024px) ${Math.round(100 / (block.columns ?? 3))}vw, (min-width: 640px) 50vw, 100vw`}
+                    style={{ objectPosition: item.image.focus }}
+                    className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+                  />
+                </div>
+              )}
               <div className="flex items-start justify-between gap-4">
                 {item.icon && (
                   <span className="flex size-12 items-center justify-center bg-navy text-white transition-colors group-hover:bg-red">
