@@ -35,7 +35,7 @@ export const pages: Page[] = [
           { value: '1921', label: 'gegründet' },
           { value: '3', label: 'Abteilungen' },
           { value: '30+', label: 'Teams und Gruppen' },
-          { value: '40.', label: 'Ahrbach-Cup im Januar 2027' },
+          { value: '40.', label: 'Ahrbach-Cup' },
         ],
       },
       {
