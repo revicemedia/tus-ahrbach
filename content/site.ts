@@ -28,7 +28,7 @@ export const site: SiteSettings = {
       href: '/#abteilungen',
       mega: true,
       children: [
-        { label: 'Fußball', href: '/fussball', icon: 'sports_soccer', description: 'Bambini bis Alte Herren, Frauen und Mädchen' },
+        { label: 'Fußball', href: '/fussball', icon: 'soccer_player', description: 'Bambini bis Alte Herren, Frauen und Mädchen' },
         { label: 'Handball', href: '/handball', icon: 'sports_handball', description: 'Minis, Jugend, Frauen und Herren' },
         { label: 'Tanzen & Turnen', href: '/tanzen-turnen', icon: 'sports_gymnastics', description: 'Kinderturnen, Showtanz, Gymnastik' },
       ],
