@@ -30,6 +30,7 @@ export const people: Person[] = [
   // Weitere Ämter
   { id: 'joerg-simon', name: 'Jörg Simon', role: 'Ehrenamtsbeauftragter', group: 'ehrenamt', email: 'ehrenamt@tus-ahrbach.de' },
   { id: 'redaktion-anpfiff', name: 'Raimund Schäfer', role: 'Redaktion anpfiff', group: 'ehrenamt', email: 'anpfiff@tus-ahrbach.de', image: portrait('raimund-schaefer', 'Raimund Schäfer') },
+  { id: 'markus-bauch', name: 'Markus Bauch', role: 'Gestaltung anpfiff & Videos', group: 'ehrenamt', link: { label: '@mb_markusbauch', href: 'https://www.instagram.com/mb_markusbauch/', external: true } },
   // Öffentlichkeitsarbeit
   { id: 'nico-stamm', name: 'Nico Stamm', role: 'Öffentlichkeitsarbeit', group: 'oeffentlichkeitsarbeit', email: 'medien@tus-ahrbach.de' },
   { id: 'fabian-hanso', name: 'Fabian Hanso', role: 'Social Media & Webseite', group: 'oeffentlichkeitsarbeit', email: 'medien@tus-ahrbach.de' },
