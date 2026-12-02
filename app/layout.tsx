@@ -4,6 +4,7 @@ import './globals.css'
 import Footer from '@/components/Footer/Footer'
 import Navbar from '@/components/Navbar/Navbar'
 import { getNews, getSite } from '@/lib/cms'
+import { shareMetadata, siteBaseUrl } from '@/lib/seo'
 
 // Gleiche Schrift wie der Ahrbach Cup; next/font liefert sie vom eigenen Server aus.
 // Für Google Sans Flex kennt Next.js keine Metriken für eine angepasste Ersatzschrift,
@@ -18,10 +19,10 @@ const googleSansFlex = Google_Sans_Flex({
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite()
   return {
-    metadataBase: new URL(site.url),
+    metadataBase: new URL(siteBaseUrl(site.url)),
     title: { default: `${site.name} · ${site.claim}`, template: `%s · ${site.name}` },
     description: site.description,
-    openGraph: { siteName: site.legalName, locale: 'de_DE', type: 'website' },
+    ...shareMetadata({ siteName: site.legalName }),
   }
 }
 

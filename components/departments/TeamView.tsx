@@ -9,18 +9,20 @@ import PersonCard from '@/components/people/PersonCard'
 import RichText from '@/components/RichText/RichText'
 import ActionLink, { ActionLinks } from '@/components/ui/ActionLink'
 import { Eyebrow, Section, SectionHeading } from '@/components/ui/Section'
-import { getDepartment, getGroup, getGroups } from '@/lib/cms'
+import { getDepartment, getGroup, getGroups, getSite } from '@/lib/cms'
 import { sessionTime, weekdayLabel } from '@/lib/format'
+import { shareMetadata } from '@/lib/seo'
 
 export async function teamMetadata(abteilung: string, team: string): Promise<Metadata> {
-  const [group, department] = await Promise.all([getGroup(abteilung, team), getDepartment(abteilung)])
+  const [group, department, site] = await Promise.all([getGroup(abteilung, team), getDepartment(abteilung), getSite()])
   if (!group || !department) return {}
   return {
+    // ohne Teamfoto das Bild der Abteilung
+    ...shareMetadata({ siteName: site.legalName, image: group.image ?? department.image }),
     title: `${group.name} · ${department.name}`,
     description:
       group.teaser ?? `${department.name} im TuS Ahrbach: ${group.name}${group.team ? ` (${group.team})` : ''}. Trainingszeiten, Trainerteam und Kontakt.`,
     alternates: { canonical: `/${department.slug}/${group.slug}` },
-    openGraph: { images: group.image ? [group.image.url] : undefined },
   }
 }
 

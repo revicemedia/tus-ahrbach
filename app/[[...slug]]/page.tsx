@@ -4,8 +4,9 @@ import { notFound } from 'next/navigation'
 import RenderBlocks from '@/components/blocks/RenderBlocks'
 import DepartmentView, { departmentMetadata } from '@/components/departments/DepartmentView'
 import TeamView, { teamMetadata } from '@/components/departments/TeamView'
-import { getDepartments, getGroups, getPage, getPageSlugs } from '@/lib/cms'
+import { getDepartments, getGroups, getPage, getPageSlugs, getSite } from '@/lib/cms'
 import PageSkeleton from '@/components/ui/PageSkeleton'
+import { firstImage, shareMetadata } from '@/lib/seo'
 
 // Alle Seiten ohne eigenen Ordner, inklusive Startseite (slug ''):
 // - /<abteilung> und /<abteilung>/<team> aus den Sammlungen "Abteilungen" und "Gruppen"
@@ -45,9 +46,10 @@ export async function generateMetadata({ params }: PageProps<'/[[...slug]]'>): P
   const route = await resolve((await params).slug)
   if (route.kind === 'department') return departmentMetadata(route.abteilung)
   if (route.kind === 'team') return teamMetadata(route.abteilung, route.team)
-  const page = await getPage(route.slug)
+  const [page, site] = await Promise.all([getPage(route.slug), getSite()])
   if (!page) return {}
   return {
+    ...shareMetadata({ siteName: site.legalName, image: firstImage(page.layout) }),
     // Startseite nutzt den Standardtitel aus dem Layout
     title: page.slug ? page.title : undefined,
     description: page.description,

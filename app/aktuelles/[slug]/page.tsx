@@ -8,9 +8,10 @@ import NewsCard from '@/components/news/NewsCard'
 import RichText from '@/components/RichText/RichText'
 import { ActionLinks } from '@/components/ui/ActionLink'
 import { Section, SectionHeading } from '@/components/ui/Section'
-import { getNews, getNewsPost } from '@/lib/cms'
+import { getNews, getNewsPost, getSite } from '@/lib/cms'
 import { formatDate, newsCategoryLabels } from '@/lib/format'
 import PageSkeleton from '@/components/ui/PageSkeleton'
+import { shareMetadata } from '@/lib/seo'
 
 export async function generateStaticParams() {
   const posts = await getNews()
@@ -19,13 +20,13 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<'/aktuelles/[slug]'>): Promise<Metadata> {
   const { slug } = await params
-  const post = await getNewsPost(slug)
+  const [post, site] = await Promise.all([getNewsPost(slug), getSite()])
   if (!post) return {}
   return {
+    ...shareMetadata({ siteName: site.legalName, image: post.image, type: 'article', publishedTime: post.date }),
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/aktuelles/${post.slug}` },
-    openGraph: { type: 'article', publishedTime: post.date, images: post.image ? [post.image.url] : undefined },
   }
 }
 

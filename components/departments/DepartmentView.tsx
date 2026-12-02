@@ -9,13 +9,15 @@ import Icon from '@/components/Icon/Icon'
 import PersonCard from '@/components/people/PersonCard'
 import RichText from '@/components/RichText/RichText'
 import { Eyebrow, Section } from '@/components/ui/Section'
-import { getDepartment, getGroups, getPeople } from '@/lib/cms'
+import { getDepartment, getGroups, getPeople, getSite } from '@/lib/cms'
 import type { Group, Partnership } from '@/lib/cms/types'
+import { shareMetadata } from '@/lib/seo'
 
 export async function departmentMetadata(abteilung: string): Promise<Metadata> {
-  const department = await getDepartment(abteilung)
+  const [department, site] = await Promise.all([getDepartment(abteilung), getSite()])
   if (!department) return {}
   return {
+    ...shareMetadata({ siteName: site.legalName, image: department.image }),
     title: department.name,
     description: `${department.name} im TuS Ahrbach: ${department.tagline} Alle Teams und Ansprechpartner.`,
     alternates: { canonical: `/${department.slug}` },

@@ -12,11 +12,23 @@ export const departments: Department[] = [
     intro: [
       {
         type: 'paragraph',
-        text: 'Fußball ist seit der Gründung 1921 das Herz des TuS Ahrbach. Heute spielen bei uns **alle Altersklassen**: von den Bambini über die Jugend bis zu drei Seniorenmannschaften, den Frauen und den Alten Herren.',
+        text: 'Fußball ist seit der Gründung 1921 das Herz des TuS Ahrbach. Heute spielen bei uns **alle Altersklassen**: von den Bambini über die Jugend bis zu den Herren, den Frauen und den Alten Herren.',
       },
       {
         type: 'paragraph',
-        text: 'Damit jedes Kind in seiner Altersklasse spielen kann, bündeln wir die Kräfte mit unseren Nachbarvereinen in Spielgemeinschaften. Neue Spielerinnen und Spieler sind jederzeit willkommen, ein Probetraining geht immer.',
+        text: 'Unsere Jugend reicht bis in die **Rheinlandliga**, in der die A1 gegen die stärksten Nachwuchsteams der Region antritt. Und die Frauen schreiben seit 1976 Geschichte: 1989 standen sie im Endspiel um die Deutsche Meisterschaft, später spielten sie sogar in der Bundesliga.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Zu Hause sind wir auf der Sportanlage „Glück Auf“ in Ruppach-Goldhausen, dazu kommen der Kunstrasen in Heiligenroth und die Plätze unserer Partner. Im Winter laden wir zum **Ahrbach-Cup** in die Kreissporthallen Montabaur ein, und seit 1982 verbindet uns eine Freundschaft mit den Eindse Boys aus den Niederlanden.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Damit jedes Kind in seiner Altersklasse spielen kann, bündeln wir die Kräfte mit unseren Nachbarvereinen in [Spielgemeinschaften](#spielgemeinschaften), von der SG Ahrbach bei den Herren bis zur JSG Wäller United in der A- bis C-Jugend.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Neue Spielerinnen und Spieler sind jederzeit willkommen, ein Probetraining geht immer. Melde dich einfach bei der Abteilungsleitung oder direkt beim Trainerteam deiner Mannschaft.',
       },
     ],
     // Texte von der neuen Seite (Stand Saison 2026/27). Teams hängen über Group.team am Namen.

@@ -5,6 +5,8 @@ import Hero from '@/components/blocks/Hero'
 import CupLive from '@/components/cup/CupLive'
 import { getCupData } from '@/lib/cup/public'
 import { media } from '@/content/media'
+import { site } from '@/content/site'
+import { shareMetadata } from '@/lib/seo'
 
 // Live-Seite des Ahrbach-Cups: laufende Spiele, Spielplan und Tabellen aus /api/cup.
 // Kurzadresse /live leitet hierher (next.config.ts), sie steht auch auf den QR-Codes in der Halle.
@@ -13,6 +15,8 @@ export const metadata: Metadata = {
   title: 'Ahrbach-Cup live',
   description: 'Der 40. Ahrbach-Cup live: alle Spiele, Ergebnisse und Tabellen vom 8. bis 10. Januar 2027 aus den Kreissporthallen Montabaur.',
   alternates: { canonical: '/verein/ahrbach-cup/live' },
+  // Teilen-Vorschau mit Cup-Foto statt des Standardbilds
+  ...shareMetadata({ siteName: site.legalName, image: media.cupAktion }),
 }
 
 export default function CupLivePage() {
