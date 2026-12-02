@@ -131,7 +131,7 @@ export type Group = {
   notice?: string
 }
 
-export type PersonGroup = 'vorstand' | 'abteilungsleitung' | 'ehrenamt' | 'ahrbach-cup'
+export type PersonGroup = 'vorstand' | 'abteilungsleitung' | 'ehrenamt' | 'oeffentlichkeitsarbeit' | 'ahrbach-cup'
 
 export type Person = {
   id: string
@@ -140,6 +140,8 @@ export type Person = {
   group: PersonGroup
   email?: string
   phone?: string
+  // eigenes Profil, z. B. Instagram einer Fotografin
+  link?: LinkItem
   image?: Media
 }
 

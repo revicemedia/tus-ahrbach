@@ -30,6 +30,10 @@ export const people: Person[] = [
   // Weitere Ämter
   { id: 'joerg-simon', name: 'Jörg Simon', role: 'Ehrenamtsbeauftragter', group: 'ehrenamt', email: 'ehrenamt@tus-ahrbach.de' },
   { id: 'redaktion-anpfiff', name: 'Raimund Schäfer', role: 'Redaktion anpfiff', group: 'ehrenamt', email: 'anpfiff@tus-ahrbach.de', image: portrait('raimund-schaefer', 'Raimund Schäfer') },
+  // Öffentlichkeitsarbeit
+  { id: 'nico-stamm', name: 'Nico Stamm', role: 'Öffentlichkeitsarbeit', group: 'oeffentlichkeitsarbeit', email: 'medien@tus-ahrbach.de' },
+  { id: 'fabian-hanso', name: 'Fabian Hanso', role: 'Social Media & Webseite', group: 'oeffentlichkeitsarbeit', email: 'medien@tus-ahrbach.de' },
+  { id: 'christin-trupp', name: 'Christin Trupp', role: 'Fotografie', group: 'oeffentlichkeitsarbeit', link: { label: '@christin_trupp_photography', href: 'https://www.instagram.com/christin_trupp_photography/', external: true } },
 
   // Turnierleitung Ahrbach-Cup (Nummern laut anpfiff 2026/27 und Turnierplakat)
   { id: 'cup-rudolf-bauch', name: 'Rudolf Bauch', role: 'Turnierleitung Ahrbach-Cup', group: 'ahrbach-cup', email: 'ahrbach-cup@tus-ahrbach.de', phone: '0160 5502383', image: portrait('rudolf-bauch', 'Rudolf Bauch') },

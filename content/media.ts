@@ -144,6 +144,7 @@ export const media = {
   wuC1: { url: '/images/waeller-united/c1-jugend-1.webp', alt: 'Die C1 der Wäller United Ahrbach', width: 1200, height: 675 },
   wuC1Spiel: { url: '/images/waeller-united/c1-jugend-2.webp', alt: 'Die C1 der JSG Wäller United im Spiel', width: 1200, height: 675 },
   wuC1Eind: { url: '/images/waeller-united/c1-jugend-eind-1.webp', alt: 'Die C1 der Wäller United beim Mannschaftsausflug zu den Eindse Boys', width: 1200, height: 675 },
+  vorstandsklausur: { url: '/images/verein/vorstandsklausur.jpg', alt: 'Der Vorstand des TuS Ahrbach bei der Vorstandsklausur', width: 850, height: 638 },
 } satisfies Record<string, Media>
 
 // Mannschaftsfotos, übernommen von der bisherigen Webseite

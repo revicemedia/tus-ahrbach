@@ -9,7 +9,7 @@ const columnClasses = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3',
 // Kacheln mit Icon, Titel und Text, optional verlinkt (z. B. Unterseiten, Schritte, Jahresplan)
 export default function Cards({ block }: { block: CardsBlock }) {
   return (
-    <Section tone={block.tone}>
+    <Section tone={block.tone} id={block.id}>
       <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} />
       <ul className={`grid gap-6 ${columnClasses[block.columns ?? 3]}`}>
         {block.items.map((item) => {
