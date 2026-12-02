@@ -88,6 +88,34 @@ export const media = {
     width: 1372,
     height: 500,
   },
+  // Geschichte des Ahrbach-Cups
+  cupSchiri: { url: '/images/cup-geschichte/cup26-schiri.webp', alt: 'Schiedsrichter beim 39. Ahrbach-Cup, volle Tribüne dahinter', width: 793, height: 1098 },
+  cupDetlevTank: { url: '/images/cup-geschichte/detlef-tank.webp', alt: 'Detlev Tank, Gründer des Ahrbach-Cups', width: 1050, height: 690, focus: 'center 25%' },
+  cupFrauenAktion: { url: '/images/cup-geschichte/frauen-aktion.webp', alt: 'Spielszene aus dem Frauenturnier beim 39. Ahrbach-Cup', width: 1600, height: 1066 },
+  cupSiegerSenioren: { url: '/images/cup-geschichte/sieger-senioren-augst.webp', alt: 'Die SG Augst jubelt über den Sieg bei den Senioren 2026', width: 1600, height: 1066 },
+  cupSiegerFrauen: { url: '/images/cup-geschichte/sieger-frauen-urbar.webp', alt: 'Der FC Urbar jubelt über den Sieg bei den Frauen 2026', width: 1600, height: 1066 },
+  cupSiegerB: { url: '/images/cup-geschichte/sieger-b-muelheim.webp', alt: 'Die SG Mülheim-Kärlich jubelt über den Sieg bei den B-Junioren 2026', width: 1600, height: 1066 },
+  cupSiegerD: { url: '/images/cup-geschichte/sieger-d-steinbach.webp', alt: 'Die JSG Steinbach jubelt über den Sieg bei den D-Junioren 2026', width: 1600, height: 1200 },
+  cupSiegerAh: { url: '/images/cup-geschichte/sieger-ah-wirges.webp', alt: 'Die AH Wirges jubelt über den Sieg bei den Alten Herren 2026', width: 1600, height: 1066 },
+  // Freundschaft mit den Eindse Boys
+  eindPlanung2023: { url: '/images/freundschaft/2023-eind.webp', alt: 'Freunde aus Ahrbach und Eind am Stehtisch beim Planungstreffen im Mai 2023', width: 1878, height: 1409 },
+  eindBesuch2009: { url: '/images/freundschaft/2009-besuch.webp', alt: 'Gäste aus Eind beim Wohlfühlwochenende im Westerwald, November 2009', width: 1406, height: 1051 },
+  eindJugend: { url: '/images/freundschaft/jugend.webp', alt: 'Jugendmannschaften aus Ahrbach und Eind beim gemeinsamen Foto', width: 1000, height: 750 },
+  eindPokal: { url: '/images/freundschaft/pokal.webp', alt: 'Alte Herren aus beiden Vereinen füllen den Pokal', width: 1000, height: 621 },
+  eindKanu: { url: '/images/freundschaft/kanu.webp', alt: 'Kanufahrt durch eine Schleuse beim gemeinsamen Ausflug', width: 1000, height: 750 },
+  eindGirod2021: { url: '/images/freundschaft/2021-girod.webp', alt: 'Vorstände beider Vereine beim Treffen in der Freimühle in Girod, November 2021', width: 1920, height: 1436 },
+  eindJubilaeum2022: { url: '/images/freundschaft/2022-freundschaft.webp', alt: 'Feier zu 40 Jahren Freundschaft in Eind, Pfingsten 2022', width: 685, height: 509 },
+  eindBuergermeisterin2022: { url: '/images/freundschaft/2022-buergermeisterin.webp', alt: 'Die Bürgermeisterin von Nederweert zu Gast bei beiden Vereinen, Pfingsten 2022', width: 686, height: 468 },
+  eindGaeste2022: { url: '/images/freundschaft/2022-damen2.webp', alt: 'Damen und A-Jugend der Eindse Boys beim Sportwochenende in Ruppach-Goldhausen, Juni 2022', width: 685, height: 509 },
+  eindZuschauer: { url: '/images/freundschaft/zuschauer.webp', alt: 'Zuschauer aus beiden Vereinen am Spielfeldrand', width: 1000, height: 750 },
+  eindFrauen2025: { url: '/images/freundschaft/2025-frauen-jubilaeum.webp', alt: 'Die Fußballfrauen des TuS Ahrbach mit den Damen der Eindse Boys in Eind, August 2025', width: 934, height: 699 },
+  // Tanzfestival
+  festivalGarde: { url: '/images/tanzfestival/wakeupper-6.webp', alt: 'Die Garde des TuS Ahrbach auf der Bühne der Ruppisch-Golser Fassenacht', width: 1179, height: 768 },
+  festivalHebefigur: { url: '/images/tanzfestival/bodenerbeatdancer-3.webp', alt: 'Hebefigur der Beat Dancers', width: 1200, height: 800 },
+  festivalWakeUpper: { url: '/images/tanzfestival/wakeupper-10.webp', alt: 'Die Wake-Upper in voller Besetzung vor der Bühnenkulisse', width: 1179, height: 677 },
+  festivalStrasse: { url: '/images/tanzfestival/wakeupper-4.webp', alt: 'Wake-Upper im Zirkuskostüm auf der Straße', width: 800, height: 811 },
+  festivalGardeBuehne: { url: '/images/tanzfestival/garde-3.webp', alt: 'Die Garde in den neuen Kostümen auf der Bühne', width: 1200, height: 726 },
+  festivalRose: { url: '/images/tanzfestival/bodenerbeatdancer-ul.webp', alt: 'Zwei Tänzerinnen mit Rose nach dem Auftritt', width: 800, height: 1067 },
 } satisfies Record<string, Media>
 
 // Mannschaftsfotos, übernommen von der bisherigen Webseite

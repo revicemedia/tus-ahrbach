@@ -41,7 +41,7 @@ const sportPages: Record<string, string> = {
 }
 
 const pages: Record<string, string> = {
-  '/4046-2': '/sport/handball',
+  '/4046-2': '/handball',
   '/vorstand': '/verein/vorstand',
   '/geschichte': '/verein/geschichte',
   '/anpfiff': '/verein/anpfiff',
@@ -54,15 +54,21 @@ const pages: Record<string, string> = {
   '/news': '/aktuelles',
   '/events': '/termine',
   '/join-now': '/mitglied-werden',
-  '/facilities': '/sport',
+  '/facilities': '/#abteilungen',
   '/informationen': '/aktuelles',
 }
 
 export const legacyRedirects = [
   ...Object.entries(sportPages).map(([slug, department]) => ({
     source: `/sport/${slug}`,
-    destination: `/sport/${department}`,
+    destination: `/${department}`,
     permanent: true,
   })),
   ...Object.entries(pages).map(([source, destination]) => ({ source, destination, permanent: true })),
+  // Die Abteilungen lagen früher unter /sport bzw. /abteilungen, heute direkt unter /<abteilung>.
+  // Stehen nach den WordPress-Adressen oben, damit die Vorrang haben.
+  { source: '/:prefix(sport|abteilungen)', destination: '/#abteilungen', permanent: true },
+  { source: '/:prefix(sport|abteilungen)/:path+', destination: '/:path+', permanent: true },
+  // Gedruckte Adressen (Roll-ups) enden auf .html, unsere nicht: Endung abschneiden, z. B. /termine.html → /termine
+  { source: '/:path(.+)\\.html', destination: '/:path', permanent: true },
 ]

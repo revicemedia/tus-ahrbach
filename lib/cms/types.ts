@@ -187,6 +187,8 @@ export type Page = {
   slug: string
   title: string
   description: string
+  // Seite gehört zu einer Abteilung: alle Akzente erscheinen in deren Bereichsfarbe
+  bereich?: DepartmentSlug
   layout: Block[]
 }
 
@@ -300,6 +302,8 @@ export type CallToActionBlock = BlockBase & {
   image?: Media
   // große Zahl oder kurzes Wort als Hintergrundmotiv, z. B. '40' für das Cup-Jubiläum
   highlight?: string
+  // Band in der Bereichsfarbe einer Abteilung (mit tone 'red'), z. B. Magenta fürs Tanzfestival
+  bereich?: DepartmentSlug
 }
 
 export type CardsBlock = BlockBase & {
@@ -353,7 +357,68 @@ export type TimelineBlock = BlockBase & {
   blockType: 'timeline'
   eyebrow?: string
   title: string
-  items: { year: string; title: string; text: string }[]
+  text?: string
+  items: {
+    year: string
+    title: string
+    text: string
+    // kleine Zeile über dem Titel, z. B. genaues Datum und Ort
+    meta?: string
+    quote?: { text: string; cite?: string }
+    image?: Media
+    // kurze Schlagworte unter dem Text, z. B. Teilnehmer oder Länder
+    tags?: string[]
+  }[]
+}
+
+// Siegerlisten mit Reitern je Jahr, z. B. für die Geschichte des Ahrbach-Cups
+export type WinnersBlock = BlockBase & {
+  blockType: 'winners'
+  eyebrow?: string
+  title: string
+  text?: string
+  editions: {
+    year: string
+    label: string
+    competitions: { name: string; places: string[] }[]
+  }[]
+  // Namensteile eigener Teams, die farbig hervorgehoben werden
+  highlight?: string[]
+  note?: string
+}
+
+// Bilderstrecke zum seitlichen Durchwischen, jedes Bild mit kurzer Bildunterschrift
+export type GalleryBlock = BlockBase & {
+  blockType: 'gallery'
+  eyebrow?: string
+  title: string
+  text?: string
+  items: { image: Media; meta?: string; title?: string; text?: string }[]
+  tone?: 'white' | 'muted'
+}
+
+// Einfaches Balkendiagramm, z. B. Mannschaften pro Turnier
+export type BarChartBlock = BlockBase & {
+  blockType: 'barChart'
+  eyebrow?: string
+  title: string
+  text?: string
+  items: { label: string; value: number }[]
+  // Einheit für die Beschriftung, z. B. 'Mannschaften'
+  unit: string
+  tone?: 'white' | 'muted'
+}
+
+// Besuche hin und her (z. B. Freundschaft mit den Eindse Boys), gefiltert nach Jahrzehnt
+export type VisitsBlock = BlockBase & {
+  blockType: 'visits'
+  eyebrow?: string
+  title: string
+  text?: string
+  // Beschriftung der beiden Orte, z. B. 'in Eind' und 'in Ruppach-Goldhausen'
+  awayLabel: string
+  homeLabel: string
+  items: { year: number; month?: string; away: boolean; label?: string }[]
 }
 
 export type FaqBlock = BlockBase & {
@@ -399,5 +464,9 @@ export type Block =
   | FaqBlock
   | ContactBlock
   | FlipbookBlock
+  | WinnersBlock
+  | GalleryBlock
+  | BarChartBlock
+  | VisitsBlock
 
 export type BlockType = Block['blockType']

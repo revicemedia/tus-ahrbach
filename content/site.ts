@@ -24,13 +24,12 @@ export const site: SiteSettings = {
   ],
   navigation: [
     {
-      label: 'Sport',
-      href: '/sport',
+      label: 'Abteilungen',
+      href: '/#abteilungen',
       children: [
-        { label: 'Alle Abteilungen', href: '/sport', description: 'Alle Teams und Gruppen im Überblick' },
-        { label: 'Fußball', href: '/sport/fussball', description: 'Bambini bis Alte Herren, Frauen und Mädchen' },
-        { label: 'Handball', href: '/sport/handball', description: 'Minis, Jugend, Frauen und Herren' },
-        { label: 'Tanzen & Turnen', href: '/sport/tanzen-turnen', description: 'Kinderturnen, Showtanz, Gymnastik' },
+        { label: 'Fußball', href: '/fussball', description: 'Bambini bis Alte Herren, Frauen und Mädchen' },
+        { label: 'Handball', href: '/handball', description: 'Minis, Jugend, Frauen und Herren' },
+        { label: 'Tanzen & Turnen', href: '/tanzen-turnen', description: 'Kinderturnen, Showtanz, Gymnastik' },
       ],
     },
     {
@@ -43,6 +42,8 @@ export const site: SiteSettings = {
         { label: 'Vorstand', href: '/verein/vorstand', description: 'Ansprechpartner im Verein' },
         { label: 'Geschichte', href: '/verein/geschichte', description: 'Seit 1921 in Ruppach und Goldhausen' },
         { label: 'Ahrbach-Cup', href: '/verein/ahrbach-cup', description: 'Unser Hallenturnier im Januar' },
+        { label: 'Tanzfestival', href: '/tanzfestival', description: 'Show- und Gardetanz auf großer Bühne' },
+        { label: 'Freundschaft', href: '/verein/freundschaft', description: 'Seit 1982 mit den Eindse Boys' },
         { label: 'Anpfiff', href: '/verein/anpfiff', description: 'Unsere Vereinszeitschrift' },
         { label: 'Sponsoren', href: '/sponsoren', description: 'Danke an unsere Partner' },
       ],
@@ -53,12 +54,11 @@ export const site: SiteSettings = {
   cta: { label: 'Mitglied werden', href: '/mitglied-werden' },
   footerLinks: [
     {
-      title: 'Sport',
+      title: 'Abteilungen',
       links: [
-        { label: 'Übersicht', href: '/sport' },
-        { label: 'Fußball', href: '/sport/fussball' },
-        { label: 'Handball', href: '/sport/handball' },
-        { label: 'Tanzen & Turnen', href: '/sport/tanzen-turnen' },
+        { label: 'Fußball', href: '/fussball' },
+        { label: 'Handball', href: '/handball' },
+        { label: 'Tanzen & Turnen', href: '/tanzen-turnen' },
       ],
     },
     {
@@ -67,6 +67,8 @@ export const site: SiteSettings = {
         { label: 'Über uns', href: '/verein' },
         { label: 'Vorstand', href: '/verein/vorstand' },
         { label: 'Ahrbach-Cup', href: '/verein/ahrbach-cup' },
+        { label: 'Tanzfestival', href: '/tanzfestival' },
+        { label: 'Freundschaft Eind', href: '/verein/freundschaft' },
         { label: 'Mitglied werden', href: '/mitglied-werden' },
         { label: 'Sponsoren', href: '/sponsoren' },
         { label: 'Aktuelles', href: '/aktuelles' },

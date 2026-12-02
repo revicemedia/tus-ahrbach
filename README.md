@@ -17,7 +17,7 @@ npm run build
 | `lib/cms/index.ts` | Einziger Zugriffspunkt auf Inhalte (`getPage`, `getNews`, …) mit `'use cache'` |
 | `components/blocks/` | Ein Baustein je Block-Typ, verteilt über `RenderBlocks.tsx` |
 | `app/[[...slug]]` | Alle frei gestalteten Seiten inkl. Startseite |
-| `app/sport/[abteilung]` | Abteilungsseiten, automatisch aus Abteilung + Gruppen erzeugt |
+| `components/departments` | Abteilungs- und Teamseiten (/fussball, /fussball/frauen), automatisch aus Abteilung + Gruppen erzeugt, ausgeliefert über `app/[[...slug]]` |
 | `app/aktuelles/[slug]` | News-Beiträge |
 | `lib/legacyRedirects.ts` | 301-Weiterleitungen von alten WordPress-Adressen |
 

@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -10,38 +9,22 @@ import Icon from '@/components/Icon/Icon'
 import PersonCard from '@/components/people/PersonCard'
 import RichText from '@/components/RichText/RichText'
 import { Eyebrow, Section } from '@/components/ui/Section'
-import { getDepartment, getDepartments, getGroups, getPeople } from '@/lib/cms'
+import { getDepartment, getGroups, getPeople } from '@/lib/cms'
 import type { Group } from '@/lib/cms/types'
-import PageSkeleton from '@/components/ui/PageSkeleton'
 
-export async function generateStaticParams() {
-  const departments = await getDepartments()
-  return departments.map((department) => ({ abteilung: department.slug }))
-}
-
-export async function generateMetadata({ params }: PageProps<'/sport/[abteilung]'>): Promise<Metadata> {
-  const { abteilung } = await params
+export async function departmentMetadata(abteilung: string): Promise<Metadata> {
   const department = await getDepartment(abteilung)
   if (!department) return {}
   return {
     title: department.name,
     description: `${department.name} im TuS Ahrbach: ${department.tagline} Alle Teams und Ansprechpartner.`,
-    alternates: { canonical: `/sport/${department.slug}` },
+    alternates: { canonical: `/${department.slug}` },
   }
 }
 
-// Abteilungsseite: wird automatisch aus Abteilung und ihren Gruppen erzeugt
-// Die Adresse (params) wird erst hinter Suspense gelesen, damit die Navigation sofort startet
-export default function DepartmentPage({ params }: PageProps<'/sport/[abteilung]'>) {
-  return (
-    <Suspense fallback={<PageSkeleton />}>
-      <DepartmentPageContent params={params} />
-    </Suspense>
-  )
-}
-
-async function DepartmentPageContent({ params }: Pick<PageProps<'/sport/[abteilung]'>, 'params'>) {
-  const { abteilung } = await params
+// Abteilungsseite unter /<abteilung>: wird automatisch aus Abteilung und ihren Gruppen erzeugt.
+// Aufgerufen von der Catch-all-Route app/[[...slug]], die Adresse ist dort schon gelesen.
+export default async function DepartmentView({ abteilung }: { abteilung: string }) {
   const department = await getDepartment(abteilung)
   if (!department) notFound()
   const [groups, leads] = await Promise.all([getGroups(department.slug), getPeople(department.leads)])
@@ -55,7 +38,7 @@ async function DepartmentPageContent({ params }: Pick<PageProps<'/sport/[abteilu
   }, [])
 
   return (
-    <>
+    <div data-bereich={department.slug}>
       <Hero
         priority
         block={{
@@ -149,20 +132,20 @@ async function DepartmentPageContent({ params }: Pick<PageProps<'/sport/[abteilu
           text: 'Ein Probetraining ist in jeder Gruppe möglich. Trainingszeiten und Kontakt stehen auf der Seite des Teams.',
           actions: [
             { label: 'Mitglied werden', href: '/mitglied-werden' },
-            { label: 'Alle Abteilungen', href: '/sport' },
+            { label: 'Alle Abteilungen', href: '/#abteilungen' },
           ],
         }}
       />
 
       <div className="border-t border-line">
         <div className="mx-auto max-w-7xl px-6 py-6 lg:px-8">
-          <Link href="/sport" className="inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-red">
+          <Link href="/#abteilungen" className="inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-red">
             <Icon name="chevron_left" className="size-5" />
             Alle Abteilungen
           </Link>
         </div>
       </div>
-    </>
+    </div>
   )
 }
 

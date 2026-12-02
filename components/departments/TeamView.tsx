@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -12,38 +11,22 @@ import ActionLink, { ActionLinks } from '@/components/ui/ActionLink'
 import { Eyebrow, Section, SectionHeading } from '@/components/ui/Section'
 import { getDepartment, getGroup, getGroups } from '@/lib/cms'
 import { sessionTime, weekdayLabel } from '@/lib/format'
-import PageSkeleton from '@/components/ui/PageSkeleton'
 
-export async function generateStaticParams() {
-  const groups = await getGroups()
-  return groups.map((group) => ({ abteilung: group.department, team: group.slug }))
-}
-
-export async function generateMetadata({ params }: PageProps<'/sport/[abteilung]/[team]'>): Promise<Metadata> {
-  const { abteilung, team } = await params
+export async function teamMetadata(abteilung: string, team: string): Promise<Metadata> {
   const [group, department] = await Promise.all([getGroup(abteilung, team), getDepartment(abteilung)])
   if (!group || !department) return {}
   return {
     title: `${group.name} · ${department.name}`,
     description:
       group.teaser ?? `${department.name} im TuS Ahrbach: ${group.name}${group.team ? ` (${group.team})` : ''}. Trainingszeiten, Trainerteam und Kontakt.`,
-    alternates: { canonical: `/sport/${department.slug}/${group.slug}` },
+    alternates: { canonical: `/${department.slug}/${group.slug}` },
     openGraph: { images: group.image ? [group.image.url] : undefined },
   }
 }
 
-// Teamseite: Steckbrief, Training, Trainerteam und Kontakt einer Mannschaft oder Gruppe
-// Die Adresse (params) wird erst hinter Suspense gelesen, damit die Navigation sofort startet
-export default function TeamPage({ params }: PageProps<'/sport/[abteilung]/[team]'>) {
-  return (
-    <Suspense fallback={<PageSkeleton />}>
-      <TeamPageContent params={params} />
-    </Suspense>
-  )
-}
-
-async function TeamPageContent({ params }: Pick<PageProps<'/sport/[abteilung]/[team]'>, 'params'>) {
-  const { abteilung, team } = await params
+// Teamseite unter /<abteilung>/<team>: Steckbrief, Training, Trainerteam und Kontakt einer Mannschaft oder Gruppe.
+// Aufgerufen von der Catch-all-Route app/[[...slug]], die Adresse ist dort schon gelesen.
+export default async function TeamView({ abteilung, team }: { abteilung: string; team: string }) {
   const [group, department] = await Promise.all([getGroup(abteilung, team), getDepartment(abteilung)])
   if (!group || !department) notFound()
   const siblings = (await getGroups(department.slug)).filter((other) => other.section === group.section && other.slug !== group.slug)
@@ -57,13 +40,13 @@ async function TeamPageContent({ params }: Pick<PageProps<'/sport/[abteilung]/[t
   ].filter((fact) => !!fact)
 
   return (
-    <>
+    <div data-bereich={department.slug}>
       <section className="relative flex flex-col overflow-hidden bg-navy">
         {/* Text in der Inhaltsbreite, Foto ab Desktop randlos in der rechten Hälfte */}
         <div className="order-last mx-auto w-full max-w-7xl lg:order-first">
           <div className="px-6 py-12 sm:py-16 lg:w-1/2 lg:px-8 lg:py-20 lg:pr-16">
             <Link
-              href={`/sport/${department.slug}`}
+              href={`/${department.slug}`}
               className="inline-flex items-center gap-1 text-sm font-semibold text-white/70 transition-colors hover:text-white"
             >
               <Icon name="chevron_left" className="size-5" />
@@ -177,7 +160,7 @@ async function TeamPageContent({ params }: Pick<PageProps<'/sport/[abteilung]/[t
           <SectionHeading
             eyebrow={`${department.name} · ${group.section}`}
             title="Weitere Teams"
-            action={<ActionLink link={{ label: `Alle Teams ${department.name}`, href: `/sport/${department.slug}` }} variant="text" />}
+            action={<ActionLink link={{ label: `Alle Teams ${department.name}`, href: `/${department.slug}` }} variant="text" />}
           />
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {siblings.slice(0, 3).map((other) => (
@@ -188,6 +171,6 @@ async function TeamPageContent({ params }: Pick<PageProps<'/sport/[abteilung]/[t
           </ul>
         </Section>
       )}
-    </>
+    </div>
   )
 }

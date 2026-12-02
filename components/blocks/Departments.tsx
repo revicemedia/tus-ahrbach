@@ -10,14 +10,14 @@ export default async function Departments({ block }: { block: DepartmentsBlock }
   const [departments, groups] = await Promise.all([getDepartments(), getGroups()])
 
   return (
-    <Section>
+    <Section id={block.id}>
       <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} />
       <ul className="grid gap-6 md:grid-cols-3">
         {departments.map((department) => {
           const count = groups.filter((group) => group.department === department.slug).length
           return (
-            <li key={department.slug}>
-              <Link href={`/sport/${department.slug}`} className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden bg-navy p-6 sm:aspect-[3/4]">
+            <li key={department.slug} data-bereich={department.slug}>
+              <Link href={`/${department.slug}`} className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden bg-navy p-6 sm:aspect-[3/4]">
                 <Image
                   src={department.image.url}
                   alt=""

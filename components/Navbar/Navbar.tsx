@@ -11,11 +11,13 @@ import { formatDate, newsCategoryLabels } from '@/lib/format'
 
 export type NewsTeaser = Pick<NewsPost, 'slug' | 'title' | 'date' | 'category' | 'image'>
 
-// Ein Punkt ist aktiv, wenn die aktuelle Seite er selbst oder eine seiner Unterseiten ist
+// Ein Punkt ist aktiv, wenn die aktuelle Seite er selbst oder eine seiner Unterseiten ist.
+// Punkte mit Untermenü richten sich nur nach ihren Unterpunkten (ihr href ist bloß ein Sprungziel).
 function isActive(item: NavItem, pathname: string): boolean {
+  if (item.children) return item.children.some((child) => isActive(child, pathname))
   const path = item.href.split('#')[0]
   if (path === '/') return pathname === '/'
-  return pathname === path || pathname.startsWith(`${path}/`) || (item.children ?? []).some((child) => isActive(child, pathname))
+  return pathname === path || pathname.startsWith(`${path}/`)
 }
 
 // Sperrt das Scrollen der Seite, solange das Menü offen ist, und schließt es mit Escape
@@ -198,7 +200,7 @@ function MobileSection({
           {item.children?.map((child, index) => {
             const current = child.href === pathname
             return (
-              <li key={child.label} className={index === item.children!.length - 1 ? 'pb-4' : ''}>
+              <li key={child.label} data-bereich={bereichOf(child.href)} className={index === item.children!.length - 1 ? 'pb-4' : ''}>
                 <Link
                   href={child.href}
                   onClick={onNavigate}
@@ -206,7 +208,10 @@ function MobileSection({
                   className="group flex items-center gap-3 border-l border-line py-2.5 pl-4 transition-colors hover:border-red aria-[current]:border-red"
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block text-base font-bold text-navy group-hover:text-red group-aria-[current]:text-red">{child.label}</span>
+                    <span className="flex items-center gap-2 text-base font-bold text-navy group-hover:text-red group-aria-[current]:text-red">
+                      <BereichDot href={child.href} />
+                      {child.label}
+                    </span>
                     {child.description && <span className="block text-sm text-slate-blue">{child.description}</span>}
                   </span>
                 </Link>
@@ -280,10 +285,13 @@ function Dropdown({
         <div id={panelId} className="absolute top-full left-1/2 mt-3 w-80 -translate-x-1/2 border border-line bg-white p-2 shadow-xl shadow-navy/10">
           <ul>
             {item.children?.map((child) => (
-              <li key={child.label}>
+              <li key={child.label} data-bereich={bereichOf(child.href)}>
                 <Link href={child.href} className="group block px-4 py-3 transition-colors hover:bg-paper">
                   <span className="flex items-center justify-between text-sm font-bold text-navy group-hover:text-red">
-                    {child.label}
+                    <span className="flex items-center gap-2">
+                      <BereichDot href={child.href} />
+                      {child.label}
+                    </span>
                     <Icon name="arrow_forward" className="size-4 opacity-0 transition-opacity group-hover:opacity-100" />
                   </span>
                   {child.description && <span className="mt-0.5 block text-sm text-slate-blue">{child.description}</span>}
@@ -310,14 +318,17 @@ function MegaPanel({ id, item, news, onNavigate }: { id: string; item: NavItem; 
       <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-6 py-8 lg:px-8">
         <ul className="col-span-6 grid grid-cols-2 content-start gap-x-6 gap-y-1">
           {item.children?.map((child) => (
-            <li key={child.href}>
+            <li key={child.href} data-bereich={bereichOf(child.href)}>
               <Link
                 href={child.href}
                 aria-current={child.href === pathname ? 'page' : undefined}
                 className="group -mx-4 block px-4 py-3 transition-colors hover:bg-paper"
               >
                 <span className="flex items-center justify-between text-sm font-bold text-navy group-hover:text-red group-aria-[current]:text-red">
-                  {child.label}
+                  <span className="flex items-center gap-2">
+                    <BereichDot href={child.href} />
+                    {child.label}
+                  </span>
                   <Icon name="arrow_forward" className="size-4 opacity-0 transition-opacity group-hover:opacity-100" />
                 </span>
                 {child.description && <span className="mt-0.5 block text-sm text-slate-blue">{child.description}</span>}
@@ -374,4 +385,14 @@ function MegaPanel({ id, item, news, onNavigate }: { id: string; item: NavItem; 
       </div>
     </div>
   )
+}
+
+// Abteilungslinks bekommen ihre Bereichsfarbe (siehe data-bereich in globals.css)
+function bereichOf(href: string) {
+  return /^\/(fussball|handball|tanzen-turnen)$/.exec(href)?.[1]
+}
+
+function BereichDot({ href }: { href: string }) {
+  if (!bereichOf(href)) return null
+  return <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-red" />
 }

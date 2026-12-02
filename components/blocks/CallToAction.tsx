@@ -2,15 +2,17 @@ import Image from 'next/image'
 import { ActionLinks } from '@/components/ui/ActionLink'
 import type { CallToActionBlock } from '@/lib/cms/types'
 
+// Bild läuft weich in die Bandfarbe aus: Maske mit mehreren Stufen statt harter Verlaufskante
+const FADE = 'linear-gradient(to right, transparent 0%, transparent 12%, rgb(0 0 0 / 0.04) 22%, rgb(0 0 0 / 0.15) 32%, rgb(0 0 0 / 0.38) 42%, rgb(0 0 0 / 0.66) 52%, rgb(0 0 0 / 0.88) 62%, black 72%)'
+
 // Auffälliges Band, z. B. für den Ahrbach-Cup oder einen Aufruf zum Mitmachen
 export default function CallToAction({ block }: { block: CallToActionBlock }) {
   const red = block.tone === 'red'
   return (
-    <section className={`relative isolate overflow-hidden ${red ? 'bg-red' : 'bg-navy'}`}>
+    <section data-bereich={block.bereich} className={`relative isolate overflow-hidden ${red ? 'bg-red' : 'bg-navy'}`}>
       {block.image && (
-        <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-2/5 lg:block">
-          <Image alt="" src={block.image.url} fill sizes="40vw" style={{ objectPosition: block.image.focus }} className="object-cover" />
-          <div className={`absolute inset-0 bg-linear-to-r ${red ? 'from-red' : 'from-navy'} via-transparent to-transparent`} />
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-1/2 lg:block" style={{ maskImage: FADE, WebkitMaskImage: FADE }}>
+          <Image alt="" src={block.image.url} fill sizes="50vw" style={{ objectPosition: block.image.focus }} className="object-cover" />
         </div>
       )}
       {block.highlight && !block.image && (

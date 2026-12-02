@@ -71,5 +71,18 @@ export const departments: Department[] = [
       },
     ],
     leads: ['julija-ismajli'],
+    layout: [
+      {
+        id: 'tt-tanzfestival',
+        blockType: 'callToAction',
+        // navy, weil direkt danach das Probetraining-Band in der Bereichsfarbe folgt
+        tone: 'navy',
+        eyebrow: 'Freitag, 29. Januar 2027 · Ahrbachhalle Boden',
+        title: 'Tanzfestival',
+        text: 'Dreimal Bühne frei: Tanzfestival mit Kostümparty, Kindertanzfestival und Ruppisch-Golser Fassenacht.',
+        image: media.festivalGarde,
+        actions: [{ label: 'Mehr zum Tanzfestival', href: '/tanzfestival' }],
+      },
+    ],
   },
 ]

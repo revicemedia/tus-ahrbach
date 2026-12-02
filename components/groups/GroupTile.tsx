@@ -10,7 +10,7 @@ export default function GroupTile({ group, fallbackIcon }: { group: Group; fallb
   const lead = groupCoaches(group.coaches)[0]?.coaches[0]
 
   return (
-    <article className="group relative flex h-full flex-col border border-line bg-white transition-colors hover:border-navy">
+    <article data-bereich={group.department} className="group relative flex h-full flex-col border border-line bg-white transition-colors hover:border-navy">
       <div className="relative aspect-[3/2] overflow-hidden bg-navy">
         {group.image ? (
           <Image
@@ -33,7 +33,7 @@ export default function GroupTile({ group, fallbackIcon }: { group: Group; fallb
 
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-xl font-extrabold tracking-tight text-navy uppercase group-hover:text-red">
-          <Link href={`/sport/${group.department}/${group.slug}`}>
+          <Link href={`/${group.department}/${group.slug}`}>
             {/* ganze Kachel klickbar */}
             <span aria-hidden="true" className="absolute inset-0" />
             {group.name}

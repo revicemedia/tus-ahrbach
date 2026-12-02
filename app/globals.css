@@ -5,8 +5,9 @@
   --color-navy: #1b2336;
   --color-navy-800: #252f47;
   --color-slate-blue: #46546f;
-  --color-red: #d8323a;
-  --color-red-700: #b4252c;
+  /* Akzentfarbe: standardmäßig Vereinsrot, innerhalb eines Bereichs (data-bereich) dessen Farbe */
+  --color-red: var(--accent);
+  --color-red-700: var(--accent-700);
   --color-paper: #f6f5f2;
   --color-line: #e7e5e0;
 
@@ -18,6 +19,25 @@
       transform: translateX(-50%);
     }
   }
+}
+
+/* Bereichsfarben wie auf tus-ahrbach-test.de: Fußball Rot, Handball Blau, Tanzen & Turnen Magenta.
+   data-bereich="<slug>" auf einem Element färbt alle Akzente (text-red, bg-red, …) darin um. */
+:root {
+  --accent: #d8323a;
+  --accent-700: #b4252c;
+}
+[data-bereich='fussball'] {
+  --accent: #d50d22;
+  --accent-700: #b00a1c;
+}
+[data-bereich='handball'] {
+  --accent: #0f3a78;
+  --accent-700: #0a2b5c;
+}
+[data-bereich='tanzen-turnen'] {
+  --accent: #8f1663;
+  --accent-700: #6a0f49;
 }
 
 @layer base {

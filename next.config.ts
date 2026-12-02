@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 import { legacyRedirects } from "./lib/legacyRedirects";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Dev-Server auch im Heimnetz testen (Handy, Tablet): sonst blockt Next die Dev-Assets und die Seite bleibt ohne JS
+  allowedDevOrigins: ["192.168.178.*"],
   experimental: {
     agentFeedback: true,
   },

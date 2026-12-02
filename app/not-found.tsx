@@ -14,7 +14,7 @@ export default function NotFound() {
           className="mt-10"
           links={[
             { label: 'Zur Startseite', href: '/' },
-            { label: 'Sport & Teams', href: '/sport' },
+            { label: 'Abteilungen & Teams', href: '/#abteilungen' },
           ]}
         />
       </div>
