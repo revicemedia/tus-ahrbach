@@ -17,7 +17,8 @@ const variants: Record<Variant, string> = {
 // Ein Link im Button-Look. Externe Ziele öffnen in neuem Tab und zeigen ein Pfeil-Icon.
 export default function ActionLink({ link, variant = 'primary', className = '' }: { link: LinkItem; variant?: Variant; className?: string }) {
   const isExternal = link.external || /^https?:/.test(link.href)
-  const isPlain = isExternal || /^(mailto|tel):/.test(link.href) || link.href.endsWith('.pdf')
+  // Sprungmarken auf derselben Seite (#…) als normaler Link, sonst navigiert Next statt zu scrollen
+  const isPlain = isExternal || /^(mailto|tel|#)/.test(link.href) || link.href.endsWith('.pdf')
   const classes = `inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold transition-colors ${variants[variant]} ${className}`
   const content = (
     <>

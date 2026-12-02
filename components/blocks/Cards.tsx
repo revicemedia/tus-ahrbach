@@ -1,13 +1,17 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import Icon from '@/components/Icon/Icon'
+import { personAnchor } from '@/components/people/PersonCard'
 import { Section, SectionHeading } from '@/components/ui/Section'
+import { getPeople } from '@/lib/cms'
 import type { CardsBlock } from '@/lib/cms/types'
 
 const columnClasses = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }
 
 // Kacheln mit Icon, Titel und Text, optional verlinkt (z. B. Unterseiten, Schritte, Jahresplan)
-export default function Cards({ block }: { block: CardsBlock }) {
+export default async function Cards({ block }: { block: CardsBlock }) {
+  // Ansprechpartner aller Kacheln auf einmal laden, Namen kommen aus der Sammlung Personen
+  const contacts = await getPeople([...new Set(block.items.flatMap((item) => item.people ?? []))])
   return (
     <Section tone={block.tone} id={block.id}>
       <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} />
@@ -44,6 +48,21 @@ export default function Cards({ block }: { block: CardsBlock }) {
               {item.note && (
                 <div className="mt-auto pt-6">
                   <p className="border-t border-line pt-4 text-sm font-bold text-navy">{item.note}</p>
+                </div>
+              )}
+              {/* Ansprechpartner als Sprunglinks zu ihrer Personenkarte. Nur in Kacheln ohne eigenen Link, sonst wären Links verschachtelt. */}
+              {item.people && !item.href && (
+                <div className="mt-auto pt-6">
+                  <p className="border-t border-line pt-4 text-xs font-semibold tracking-[0.15em] text-slate-blue uppercase">Ansprechpartner</p>
+                  <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold">
+                    {item.people.flatMap((id) => contacts.find((person) => person.id === id) ?? []).map((person) => (
+                      <li key={person.id}>
+                        <a href={`#${personAnchor(person.id)}`} className="text-navy underline decoration-navy/25 underline-offset-4 transition-colors hover:text-red hover:decoration-red">
+                          {person.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </>

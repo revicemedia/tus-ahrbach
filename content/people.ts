@@ -33,7 +33,11 @@ export const people: Person[] = [
   // Öffentlichkeitsarbeit
   { id: 'nico-stamm', name: 'Nico Stamm', role: 'Öffentlichkeitsarbeit', group: 'oeffentlichkeitsarbeit', email: 'medien@tus-ahrbach.de' },
   { id: 'fabian-hanso', name: 'Fabian Hanso', role: 'Social Media & Webseite', group: 'oeffentlichkeitsarbeit', email: 'medien@tus-ahrbach.de' },
-  { id: 'christin-trupp', name: 'Christin Trupp', role: 'Fotografie', group: 'oeffentlichkeitsarbeit', link: { label: '@christin_trupp_photography', href: 'https://www.instagram.com/christin_trupp_photography/', external: true } },
+  // Foto & Video
+  { id: 'christin-trupp', name: 'Christin Trupp', role: 'Fotografie', group: 'foto-video', link: { label: '@christin_trupp_photography', href: 'https://www.instagram.com/christin_trupp_photography/', external: true } },
+  { id: 'fabian-hanso-foto', name: 'Fabian Hanso', role: 'Foto- & Videografie', group: 'foto-video', link: { label: '@fabian_hanso', href: 'https://www.instagram.com/fabian_hanso/', external: true } },
+  { id: 'lennard-nink', name: 'Lennard Nink', role: 'Fotografie (JSG)', group: 'foto-video', link: { label: '@photos_lennard', href: 'https://www.instagram.com/photos_lennard/', external: true } },
+  { id: 'jonas-kraemer', name: 'Jonas Krämer', role: 'Fotografie (JSG)', group: 'foto-video', link: { label: '@j.k_photography09', href: 'https://www.instagram.com/j.k_photography09/', external: true } },
 
   // Turnierleitung Ahrbach-Cup (Nummern laut anpfiff 2026/27 und Turnierplakat)
   { id: 'cup-rudolf-bauch', name: 'Rudolf Bauch', role: 'Turnierleitung Ahrbach-Cup', group: 'ahrbach-cup', email: 'ahrbach-cup@tus-ahrbach.de', phone: '0160 5502383', image: portrait('rudolf-bauch', 'Rudolf Bauch') },

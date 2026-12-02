@@ -68,9 +68,10 @@ export default async function TeamView({ abteilung, team }: { abteilung: string;
             {facts.length > 0 && (
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-6 sm:grid-cols-3">
                 {facts.map((fact) => (
-                  <div key={fact.label}>
+                  // min-w-0 + truncate: zu lange Angaben enden mit „…“ statt in die Nachbarspalte zu laufen, voller Text als Tooltip
+                  <div key={fact.label} className="min-w-0">
                     <dt className="text-xs font-semibold tracking-[0.15em] text-white/50 uppercase">{fact.label}</dt>
-                    <dd className="mt-1 font-semibold text-white">
+                    <dd title={fact.value} className="mt-1 truncate font-semibold text-white">
                       {'href' in fact && fact.href ? (
                         <Link href={fact.href} className="underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
                           {fact.value}

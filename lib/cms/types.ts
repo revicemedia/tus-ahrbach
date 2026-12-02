@@ -131,7 +131,7 @@ export type Group = {
   notice?: string
 }
 
-export type PersonGroup = 'vorstand' | 'abteilungsleitung' | 'ehrenamt' | 'oeffentlichkeitsarbeit' | 'ahrbach-cup'
+export type PersonGroup = 'vorstand' | 'abteilungsleitung' | 'ehrenamt' | 'oeffentlichkeitsarbeit' | 'foto-video' | 'ahrbach-cup'
 
 export type Person = {
   id: string
@@ -330,7 +330,8 @@ export type CardsBlock = BlockBase & {
   text?: string
   columns?: 2 | 3 | 4
   // note: kurze Zusatzinfo am Fuß der Kachel, z. B. „Eintritt frei“
-  items: { title: string; text: string; icon?: IconName; href?: string; image?: Media; meta?: string; note?: string }[]
+  // people: Personen-IDs als Ansprechpartner am Fuß der Kachel, verlinkt auf ihre Personenkarte auf derselben Seite
+  items: { title: string; text: string; icon?: IconName; href?: string; image?: Media; meta?: string; note?: string; people?: string[] }[]
   tone?: 'white' | 'muted'
 }
 

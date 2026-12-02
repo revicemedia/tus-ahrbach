@@ -5,7 +5,8 @@ import type { Contact, Person } from '@/lib/cms/types'
 import { telHref } from '@/lib/format'
 
 // Visitenkarte für Vorstand, Abteilungsleitung oder Trainer. Ohne Foto erscheinen die Initialen.
-export default function PersonCard({ person, compact = false }: { person: Person | Contact; compact?: boolean }) {
+// anchor: Karte ist Sprungziel #person-<id> und wird hervorgehoben, wenn sie angesprungen wird (z. B. aus den Arbeitsgruppen)
+export default function PersonCard({ person, compact = false, anchor = false }: { person: Person | Contact; compact?: boolean; anchor?: boolean }) {
   const image = 'image' in person ? person.image : undefined
   // eigenes Profil gibt es nur bei Personen, nicht bei einfachen Kontakten
   const link = 'link' in person ? person.link : undefined
@@ -16,7 +17,10 @@ export default function PersonCard({ person, compact = false }: { person: Person
     .join('')
 
   return (
-    <div className={`flex h-full gap-4 border border-line bg-white ${compact ? 'items-center p-4' : 'p-5'}`}>
+    <div
+      id={anchor && 'id' in person ? personAnchor(person.id) : undefined}
+      className={`flex h-full scroll-mt-28 gap-4 border border-line bg-white transition-colors duration-500 target:border-red target:bg-red/5 target:ring-2 target:ring-red ${compact ? 'items-center p-4' : 'p-5'}`}
+    >
       {/* Immer Hochformat 3:4, mit und ohne Foto gleich groß */}
       <div className={`relative aspect-[3/4] shrink-0 overflow-hidden bg-navy ${compact ? 'w-12' : 'w-20 self-start'}`}>
         {image ? (
@@ -61,4 +65,9 @@ export default function PersonCard({ person, compact = false }: { person: Person
       </div>
     </div>
   )
+}
+
+// Sprungmarke einer Personenkarte, z. B. für Links aus den Arbeitsgruppen
+export function personAnchor(id: string) {
+  return `person-${id}`
 }

@@ -13,7 +13,7 @@ export default async function People({ block }: { block: PeopleBlock }) {
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {people.map((person) => (
           <li key={person.id}>
-            <PersonCard person={person} />
+            <PersonCard person={person} anchor />
           </li>
         ))}
       </ul>

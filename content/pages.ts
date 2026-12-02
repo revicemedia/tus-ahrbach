@@ -228,6 +228,13 @@ export const pages: Page[] = [
         group: 'oeffentlichkeitsarbeit',
       },
       {
+        id: 'vorstand-foto-video',
+        blockType: 'people',
+        eyebrow: 'Weitere Ämter',
+        title: 'Foto & Video',
+        group: 'foto-video',
+      },
+      {
         id: 'vorstand-klausur',
         blockType: 'imageText',
         tone: 'muted',
@@ -290,12 +297,12 @@ export const pages: Page[] = [
         text: 'Wo möchtest du dabei sein, wo kannst du dich einbringen, wo etwas bewirken? Sprich die Ansprechpartner der Arbeitsgruppe direkt an oder schreib uns.',
         columns: 3,
         items: [
-          { icon: 'euro', title: 'Finanzen', text: 'Kassen- und Mitgliederverwaltung, Zuschüsse, Versicherungen und Sponsoring.', note: 'Wolfgang Schmitt, Christof Schmidt, Raimund Schäfer' },
-          { icon: 'person', title: 'Vereinsführung', text: 'Repräsentative Aufgaben, offizielle Termine, Ehrungen, Personal, Sitzungen und Datenschutz.', note: 'Rudolf Bauch, Volker Wetzlar, Raimund Schäfer, Wolfgang Schmitt' },
-          { icon: 'newspaper', title: 'Marketing & Öffentlichkeitsarbeit', text: 'Webseite, Presse, „anpfiff“, Sponsoring und Social Media.', note: 'Raimund Schäfer, Rudolf Bauch, Nico Stamm, Fabian Hanso' },
-          { icon: 'calendar_month', title: 'Spielbetrieb', text: 'Pässe, Belegungs- und Spielpläne, Mannschaftsmeldungen, Schiedsrichter, SG und JSG, Abstimmung mit Ortsgemeinde und Verbänden.', note: 'Rudolf Bauch, Oliver Kollig, Peter Olbrich, Meike Röser, Carlos Bauch' },
-          { icon: 'location_on', title: 'Infrastruktur', text: 'Umbaumaßnahmen, Platzpflege und Sportlerheim.', note: 'Olaf Stamm' },
-          { icon: 'favorite', title: 'Catering', text: 'Ein- und Verkauf und Helferinnen und Helfer für den Spielbetrieb.', note: 'Olaf Stamm, Volker Wetzlar' },
+          { icon: 'euro', title: 'Finanzen', text: 'Kassen- und Mitgliederverwaltung, Zuschüsse, Versicherungen und Sponsoring.', people: ['wolfgang-schmitt', 'christof-schmidt', 'raimund-schaefer'] },
+          { icon: 'person', title: 'Vereinsführung', text: 'Repräsentative Aufgaben, offizielle Termine, Ehrungen, Personal, Sitzungen und Datenschutz.', people: ['rudolf-bauch', 'volker-wetzlar', 'raimund-schaefer', 'wolfgang-schmitt'] },
+          { icon: 'newspaper', title: 'Marketing & Öffentlichkeitsarbeit', text: 'Webseite, Presse, „anpfiff“, Sponsoring und Social Media.', people: ['nico-stamm', 'fabian-hanso'] },
+          { icon: 'calendar_month', title: 'Spielbetrieb', text: 'Pässe, Belegungs- und Spielpläne, Mannschaftsmeldungen, Schiedsrichter, SG und JSG, Abstimmung mit Ortsgemeinde und Verbänden.', people: ['rudolf-bauch', 'oliver-kollig', 'peter-olbrich', 'meike-roeser', 'carlos-bauch'] },
+          { icon: 'location_on', title: 'Infrastruktur', text: 'Umbaumaßnahmen, Platzpflege und Sportlerheim.', people: ['olaf-stamm'] },
+          { icon: 'restaurant', title: 'Catering', text: 'Ein- und Verkauf und Helferinnen und Helfer für den Spielbetrieb.', people: ['olaf-stamm', 'volker-wetzlar'] },
         ],
       },
       {
