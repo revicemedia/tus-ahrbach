@@ -72,7 +72,7 @@ export default function Navbar({ navigation, cta, latestNews }: { navigation: Na
                 <Dropdown
                   key={item.label}
                   item={item}
-                  news={item.featureNews ? latestNews : undefined}
+                  news={item.mega ? (item.featureNews ? latestNews : []) : undefined}
                   active={isActive(item, pathname)}
                   open={openDropdown === item.label}
                   onOpenChange={(open) => setOpenDropdown(open ? item.label : null)}
@@ -305,7 +305,7 @@ function Dropdown({
   )
 }
 
-// Mega-Menü über die volle Breite: links die Unterseiten in zwei Spalten, rechts die neuesten News
+// Mega-Menü über die volle Breite: die Unterseiten, auf Wunsch rechts daneben die neuesten News
 function MegaPanel({ id, item, news, onNavigate }: { id: string; item: NavItem; news: NewsTeaser[]; onNavigate: () => void }) {
   const pathname = usePathname()
   return (
@@ -316,22 +316,31 @@ function MegaPanel({ id, item, news, onNavigate }: { id: string; item: NavItem; 
       className="absolute inset-x-0 top-full max-h-[calc(100svh-4.5rem)] overflow-y-auto border-t border-line bg-white shadow-xl shadow-navy/10"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-6 py-8 lg:px-8">
-        <ul className="col-span-6 grid grid-cols-2 content-start gap-x-6 gap-y-1">
+        {/* Mit News: Unterseiten links in zwei Spalten. Ohne News: über die ganze Breite in drei Spalten. */}
+        <ul className={`grid content-start gap-x-6 gap-y-1 ${news.length > 0 ? 'col-span-6 grid-cols-2' : 'col-span-12 grid-cols-3'}`}>
           {item.children?.map((child) => (
             <li key={child.href} data-bereich={bereichOf(child.href)}>
               <Link
                 href={child.href}
                 aria-current={child.href === pathname ? 'page' : undefined}
-                className="group -mx-4 block px-4 py-3 transition-colors hover:bg-paper"
+                className="group -mx-4 flex items-start gap-4 px-4 py-3 transition-colors hover:bg-paper"
               >
-                <span className="flex items-center justify-between text-sm font-bold text-navy group-hover:text-red group-aria-[current]:text-red">
-                  <span className="flex items-center gap-2">
-                    <BereichDot href={child.href} />
-                    {child.label}
+                {/* Icon in der Bereichsfarbe (data-bereich am li), ersetzt dann den Farbpunkt */}
+                {child.icon && (
+                  <span className="flex size-11 shrink-0 items-center justify-center bg-red text-white">
+                    <Icon name={child.icon} className="size-6" />
                   </span>
-                  <Icon name="arrow_forward" className="size-4 opacity-0 transition-opacity group-hover:opacity-100" />
+                )}
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center justify-between text-sm font-bold text-navy group-hover:text-red group-aria-[current]:text-red">
+                    <span className="flex items-center gap-2">
+                      {!child.icon && <BereichDot href={child.href} />}
+                      {child.label}
+                    </span>
+                    <Icon name="arrow_forward" className="size-4 opacity-0 transition-opacity group-hover:opacity-100" />
+                  </span>
+                  {child.description && <span className="mt-0.5 block text-sm text-slate-blue">{child.description}</span>}
                 </span>
-                {child.description && <span className="mt-0.5 block text-sm text-slate-blue">{child.description}</span>}
               </Link>
             </li>
           ))}
@@ -389,7 +398,7 @@ function MegaPanel({ id, item, news, onNavigate }: { id: string; item: NavItem; 
 
 // Abteilungslinks bekommen ihre Bereichsfarbe (siehe data-bereich in globals.css)
 function bereichOf(href: string) {
-  return /^\/(fussball|handball|tanzen-turnen)$/.exec(href)?.[1]
+  return /^\/(fussball|handball|tanzen-turnen)(?:\/|$)/.exec(href)?.[1]
 }
 
 function BereichDot({ href }: { href: string }) {

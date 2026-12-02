@@ -213,8 +213,12 @@ export type NavItem = {
   label: string
   href: string
   description?: string
+  // Icon im Mega-Menü, z. B. die Sportart einer Abteilung
+  icon?: IconName
   children?: NavItem[]
-  // Aufklappmenü als Mega-Menü mit den neuesten News daneben
+  // Aufklappmenü als Mega-Menü über die volle Breite
+  mega?: boolean
+  // im Mega-Menü die neuesten News neben den Unterseiten zeigen
   featureNews?: boolean
 }
 

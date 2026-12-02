@@ -26,15 +26,17 @@ export const site: SiteSettings = {
     {
       label: 'Abteilungen',
       href: '/#abteilungen',
+      mega: true,
       children: [
-        { label: 'Fußball', href: '/fussball', description: 'Bambini bis Alte Herren, Frauen und Mädchen' },
-        { label: 'Handball', href: '/handball', description: 'Minis, Jugend, Frauen und Herren' },
-        { label: 'Tanzen & Turnen', href: '/tanzen-turnen', description: 'Kinderturnen, Showtanz, Gymnastik' },
+        { label: 'Fußball', href: '/fussball', icon: 'sports_soccer', description: 'Bambini bis Alte Herren, Frauen und Mädchen' },
+        { label: 'Handball', href: '/handball', icon: 'sports_handball', description: 'Minis, Jugend, Frauen und Herren' },
+        { label: 'Tanzen & Turnen', href: '/tanzen-turnen', icon: 'sports_gymnastics', description: 'Kinderturnen, Showtanz, Gymnastik' },
       ],
     },
     {
       label: 'Verein',
       href: '/verein',
+      mega: true,
       featureNews: true,
       children: [
         { label: 'Über uns', href: '/verein', description: 'Der TuS Ahrbach auf einen Blick' },
