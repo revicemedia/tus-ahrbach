@@ -21,6 +21,7 @@ import Winners from './Winners'
 import Gallery from './Gallery'
 import BarChart from './BarChart'
 import Visits from './Visits'
+import SponsorProfiles from './SponsorProfiles'
 
 // Zuordnung blockType → Komponente. Ein neuer Block braucht: Typ in lib/cms/types.ts,
 // Komponente hier eintragen und (später) die Block-Definition im CMS.
@@ -46,6 +47,7 @@ const components: { [Type in BlockType]: ComponentType<{ block: Extract<Block, {
   gallery: Gallery,
   barChart: BarChart,
   visits: Visits,
+  sponsorProfiles: SponsorProfiles,
 }
 
 export default function RenderBlocks({ blocks }: { blocks: Block[] }) {

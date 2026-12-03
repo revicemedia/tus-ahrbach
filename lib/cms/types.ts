@@ -181,6 +181,25 @@ export type Sponsor = {
   logo?: Media
   // Hintergrund der Logo-Kachel, z. B. für weiße Logos
   background?: string
+  // ausführliches Porträt auf der Sponsorenseite (Block sponsorProfiles)
+  profile?: SponsorProfile
+}
+
+// Porträt eines Partners aus drei Blickwinkeln: Verein, Unternehmen, Fans
+export type SponsorProfile = {
+  // Sprungmarke, z. B. 'sparkasse' für /sponsoren#sparkasse
+  slug: string
+  // Slogan des Partners
+  claim: string
+  // Eckdaten in einer Zeile, z. B. Adresse und Telefon
+  facts: string
+  forClub: string
+  behind: string
+  forFans: string
+  // zum Aufklappen: „Mehr über …“
+  more?: { title: string; text: string }[]
+  // woher die Angaben stammen
+  sources: string
 }
 
 // Ausgabe der Vereinszeitschrift anpfiff. Die Seiten liegen als Bilder vor (aus der PDF gerendert),
@@ -366,6 +385,14 @@ export type DownloadsBlock = BlockBase & {
   items: { label: string; description?: string; href: string; fileType: string }[]
 }
 
+// Ausführliche Porträts aller Partner mit profile, mit Sprungleiste
+export type SponsorProfilesBlock = BlockBase & {
+  blockType: 'sponsorProfiles'
+  eyebrow?: string
+  title: string
+  text?: string
+}
+
 export type SponsorsBlock = BlockBase & {
   blockType: 'sponsors'
   eyebrow?: string
@@ -482,6 +509,7 @@ export type Block =
   | FeeTableBlock
   | DownloadsBlock
   | SponsorsBlock
+  | SponsorProfilesBlock
   | TimelineBlock
   | FaqBlock
   | ContactBlock

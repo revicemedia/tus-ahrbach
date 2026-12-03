@@ -5,6 +5,7 @@ import type { RawResults, RawSetup } from './engine'
 // Liest den Turnierstand aus der Supabase-Tabelle cup_store der Turnier-App.
 // Nur der Server spricht mit Supabase; der Browser bekommt ausschließlich /api/cup.
 // CUP_DATA=test liest die Testversion der Turnier-App (test-setup, test-res-*), z. B. für die Entwicklung.
+// Jeder andere Wert (z. B. live) oder gar keine Variable heißt: echtes Turnier. Vercel erlaubt keine leeren Werte.
 
 export type CupSource = { setup: RawSetup; results: RawResults; updatedAt: string }
 

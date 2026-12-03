@@ -1155,22 +1155,30 @@ export const pages: Page[] = [
   {
     slug: 'sponsoren',
     title: 'Sponsoren',
-    description: 'Die Sponsoren und Partner des TuS Ahrbach.',
+    description: 'Die Partner und Sponsoren des TuS Ahrbach: alle Logos mit Link und einige Partner im Porträt.',
     layout: [
       {
         id: 'sponsoren-hero',
         blockType: 'hero',
         variant: 'page',
-        eyebrow: 'Danke!',
-        title: 'Unsere Sponsoren',
-        text: 'Ohne die Unterstützung aus der Region gäbe es keine Trikots, keinen Ahrbach-Cup und keinen anpfiff. Danke an alle Partner!',
+        eyebrow: 'Unsere Partner',
+        title: 'Danke, dass ihr mitspielt.',
+        text: 'Ohne unsere Partner gäbe es keinen anpfiff, keine neuen Trikots und keinen Ahrbach-Cup in dieser Form. Viele von ihnen sitzen direkt hier in der Region.',
       },
       {
-        id: 'sponsoren-liste',
+        id: 'partner',
         blockType: 'sponsors',
         variant: 'full',
-        eyebrow: 'Partner',
+        eyebrow: 'Alle Partner',
         title: 'Sie machen den TuS Ahrbach möglich',
+        text: 'Klick auf ein Logo, und du landest bei ihnen.',
+      },
+      {
+        id: 'vorgestellt',
+        blockType: 'sponsorProfiles',
+        eyebrow: 'Vorgestellt',
+        title: 'Drei Blickwinkel, ein Team.',
+        text: 'Was bedeutet ein Partner für den Verein, wer steckt dahinter, und was hast du als Fan davon? Einige unserer Partner stellen wir genauer vor.',
       },
       {
         id: 'sponsoren-cta',
@@ -1178,8 +1186,8 @@ export const pages: Page[] = [
         tone: 'navy',
         eyebrow: 'Sponsoring',
         title: 'Partner werden',
-        text: 'Trikotwerbung, Bandenwerbung, eine Anzeige im anpfiff oder Unterstützung beim Ahrbach-Cup: Sprecht uns an, wir finden die passende Form.',
-        actions: [{ label: 'Kontakt aufnehmen', href: 'mailto:vorsitz@tus-ahrbach.de' }],
+        text: 'Du hast ein Unternehmen in der Region und willst den Sport vor Ort stärken? Ob Anzeige im anpfiff oder Unterstützung beim Ahrbach-Cup: Sprich uns an, wir finden gemeinsam das Passende.',
+        actions: [{ label: 'Kontakt aufnehmen', href: 'mailto:vorsitz@tus-ahrbach.de?subject=Partner%20werden' }],
       },
       {
         id: 'sponsoren-foerderverein',
@@ -1187,7 +1195,7 @@ export const pages: Page[] = [
         eyebrow: 'Förderverein SG Ahrbach',
         title: 'Den Seniorenfußball unterstützen',
         content: [
-          { type: 'paragraph', text: 'Seit dem Aufstieg 2016/17 hat sich die SG Ahrbach in der Bezirksliga einen Namen gemacht. Der Förderverein unterstützt die Teams, damit das so bleibt. Auch kleine Beiträge haben große Wirkung, jeder Euro hilft!' },
+          { type: 'paragraph', text: 'Hinter unseren Herren steht seit 2019 ein eigener Förderverein. Jeder Euro fließt direkt in den Seniorenfußball der SG Ahrbach. Spendenkonto und alle Infos stehen auf der [Seite der SG Ahrbach](/fussball/sg-ahrbach).' },
         ],
       },
     ],

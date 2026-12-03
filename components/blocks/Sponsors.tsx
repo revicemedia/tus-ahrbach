@@ -42,18 +42,12 @@ export default async function Sponsors({ block }: { block: SponsorsBlock }) {
     )
   }
 
+  // Logowand: alle Partner gleich groß, jedes Logo führt zur Webseite. Der Hauptpartner steht vorn (rote Kachel).
   return (
-    <Section>
+    <Section id={block.id}>
       <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} />
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {premium.map((sponsor) => (
-          <li key={sponsor.name}>
-            <SponsorTile sponsor={sponsor} large />
-          </li>
-        ))}
-      </ul>
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {partners.map((sponsor) => (
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+        {[...premium, ...partners].map((sponsor) => (
           <li key={sponsor.name}>
             <SponsorTile sponsor={sponsor} />
           </li>
@@ -66,8 +60,14 @@ export default async function Sponsors({ block }: { block: SponsorsBlock }) {
 // Mit Logo als Bildkachel, ohne Logo als Namenskarte
 function SponsorTile({ sponsor, large = false }: { sponsor: Sponsor; large?: boolean }) {
   const body = sponsor.logo ? (
-    <div className={`flex items-center justify-center p-6 ${large ? 'h-36' : 'h-28'}`} style={{ background: sponsor.background }}>
-      <Image src={sponsor.logo.url} alt={sponsor.name} width={sponsor.logo.width} height={sponsor.logo.height} className="max-h-full w-auto object-contain" />
+    <div className={`flex items-center justify-center ${large ? 'h-36 p-6' : 'h-28 p-5'}`} style={{ background: sponsor.background }}>
+      <Image
+        src={sponsor.logo.url}
+        alt={sponsor.name}
+        width={sponsor.logo.width}
+        height={sponsor.logo.height}
+        className="max-h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+      />
     </div>
   ) : (
     <div className={`flex flex-col justify-center p-5 ${large ? 'h-36' : 'h-28'}`}>
@@ -75,9 +75,9 @@ function SponsorTile({ sponsor, large = false }: { sponsor: Sponsor; large?: boo
       {sponsor.description && <p className="mt-1 text-sm text-slate-blue">{sponsor.description}</p>}
     </div>
   )
-  const classes = 'block h-full border border-line bg-white transition-colors'
+  const classes = 'group block h-full border border-line bg-white transition-colors'
   return sponsor.url ? (
-    <a href={sponsor.url} target="_blank" rel="noopener" className={`${classes} hover:border-navy`}>
+    <a href={sponsor.url} target="_blank" rel="noopener" title={`${sponsor.name}: zur Webseite`} className={`${classes} hover:border-navy`}>
       {body}
     </a>
   ) : (
