@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import PhotoCredit from '@/components/ui/PhotoCredit'
 import RichText from '@/components/RichText/RichText'
 import { ActionLinks } from '@/components/ui/ActionLink'
 import { Eyebrow, Section } from '@/components/ui/Section'
@@ -21,6 +22,7 @@ export default function ImageText({ block }: { block: ImageTextBlock }) {
             sizes="(min-width: 1024px) 40vw, 100vw"
             className={`relative w-full object-cover ${portrait ? '' : 'aspect-[4/3]'}`}
           />
+          <PhotoCredit image={block.image} />
         </div>
         <div>
           {block.eyebrow && <Eyebrow>{block.eyebrow}</Eyebrow>}

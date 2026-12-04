@@ -14,6 +14,8 @@ export type Media = {
   height: number
   // Bildausschnitt bei object-cover, z. B. 'center 30%'
   focus?: string
+  // Bildnachweis, erscheint klein in der Bildecke („Foto: …“)
+  credit?: string
 }
 
 export type LinkItem = {

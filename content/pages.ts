@@ -111,13 +111,6 @@ export const pages: Page[] = [
           { label: 'Ehrenamt im Verein', href: '/kontakt' },
         ],
       },
-      {
-        id: 'start-sponsoren',
-        blockType: 'sponsors',
-        variant: 'compact',
-        eyebrow: 'Danke!',
-        title: 'Unsere Sponsoren',
-      },
     ],
   },
   {
@@ -1275,6 +1268,11 @@ export const pages: Page[] = [
           { type: 'paragraph', text: 'Telefon: 02602 8602\nE-Mail: [geschaeftsf@tus-ahrbach.de](mailto:geschaeftsf@tus-ahrbach.de)' },
           { type: 'heading', level: 2, text: 'Redaktionell verantwortlich' },
           { type: 'paragraph', text: 'Raimund Schäfer, Anschrift wie oben' },
+          { type: 'heading', level: 2, text: 'Bildnachweise' },
+          {
+            type: 'paragraph',
+            text: 'Fotos und Videos auf dieser Webseite stammen, soweit nicht anders angegeben, von:\nFabian Hanso ([@fabian_hanso](https://www.instagram.com/fabian_hanso/))\nChristin Trupp ([@christin_trupp_photography](https://www.instagram.com/christin_trupp_photography/))',
+          },
           { type: 'heading', level: 2, text: 'Verbraucherstreitbeilegung' },
           { type: 'paragraph', text: 'Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.' },
         ],

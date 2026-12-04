@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import PhotoCredit from '@/components/ui/PhotoCredit'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CoachList from '@/components/groups/CoachList'
@@ -102,6 +103,7 @@ export default async function TeamView({ abteilung, team }: { abteilung: string;
                 className="object-cover"
               />
               <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-navy to-transparent to-30% lg:block" />
+              <PhotoCredit image={group.image} className="right-2 bottom-2" />
             </>
           ) : (
             <div className="flex h-full items-center justify-center bg-linear-to-br from-navy-800 to-navy">

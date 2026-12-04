@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import PhotoCredit from '@/components/ui/PhotoCredit'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import type { GalleryBlock } from '@/lib/cms/types'
 
@@ -16,15 +17,18 @@ export default function Gallery({ block }: { block: GalleryBlock }) {
         {block.items.map((item) => (
           <li key={item.image.url} className="shrink-0 snap-start">
             <figure className="w-min">
-              <Image
-                src={item.image.url}
-                alt={item.image.alt}
-                width={item.image.width}
-                height={item.image.height}
-                sizes="(min-width: 640px) 36rem, 85vw"
-                style={{ objectPosition: item.image.focus }}
-                className="h-64 w-auto max-w-[85vw] object-cover sm:h-80 sm:max-w-none"
-              />
+              <div className="relative">
+                <Image
+                  src={item.image.url}
+                  alt={item.image.alt}
+                  width={item.image.width}
+                  height={item.image.height}
+                  sizes="(min-width: 640px) 36rem, 85vw"
+                  style={{ objectPosition: item.image.focus }}
+                  className="h-64 w-auto max-w-[85vw] object-cover sm:h-80 sm:max-w-none"
+                />
+                <PhotoCredit image={item.image} />
+              </div>
               {(item.meta || item.title || item.text) && (
                 <figcaption className="mt-3 min-w-56 text-sm/6">
                   {item.meta && <span className="block text-xs font-semibold tracking-[0.15em] text-red uppercase">{item.meta}</span>}

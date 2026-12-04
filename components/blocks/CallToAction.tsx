@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import PhotoCredit from '@/components/ui/PhotoCredit'
 import { ActionLinks } from '@/components/ui/ActionLink'
 import type { CallToActionBlock } from '@/lib/cms/types'
 
@@ -15,6 +16,7 @@ export default function CallToAction({ block }: { block: CallToActionBlock }) {
           <Image alt="" src={block.image.url} fill sizes="50vw" style={{ objectPosition: block.image.focus }} className="object-cover" />
         </div>
       )}
+      <PhotoCredit image={block.image} className="right-2 bottom-2 hidden lg:block" />
       {block.highlight && !block.image && (
         <span
           aria-hidden="true"

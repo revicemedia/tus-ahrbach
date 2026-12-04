@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import PhotoCredit from '@/components/ui/PhotoCredit'
 import Link from 'next/link'
 import Icon, { type IconName } from '@/components/Icon/Icon'
 import type { Group } from '@/lib/cms/types'
@@ -29,6 +30,7 @@ export default function GroupTile({ group, fallbackIcon }: { group: Group; fallb
         )}
         {group.team && <span className="absolute bottom-0 left-0 bg-navy/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">{group.team}</span>}
         {group.notice && <span className="absolute top-3 right-3 bg-red px-2.5 py-1 text-xs font-semibold text-white">{group.notice}</span>}
+        <PhotoCredit image={group.image} />
       </div>
 
       <div className="flex flex-1 flex-col p-5">

@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import PhotoCredit from '@/components/ui/PhotoCredit'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Icon from '@/components/Icon/Icon'
@@ -66,15 +67,18 @@ async function NewsPostPageContent({ params }: Pick<PageProps<'/aktuelles/[slug]
 
         <div className="mx-auto max-w-3xl px-6 py-12 lg:px-0">
           {post.image && (
-            <Image
-              src={post.image.url}
-              alt={post.image.alt}
-              width={post.image.width}
-              height={post.image.height}
-              sizes="(min-width: 768px) 768px, 100vw"
-              preload
-              className={`mb-10 w-full ${post.image.height > post.image.width ? 'mx-auto max-w-sm' : ''}`}
-            />
+            <div className={`relative mb-10 ${post.image.height > post.image.width ? 'mx-auto max-w-sm' : ''}`}>
+              <Image
+                src={post.image.url}
+                alt={post.image.alt}
+                width={post.image.width}
+                height={post.image.height}
+                sizes="(min-width: 768px) 768px, 100vw"
+                preload
+                className="w-full"
+              />
+              <PhotoCredit image={post.image} />
+            </div>
           )}
           <RichText content={post.content} className="text-lg/8" />
           <ActionLinks links={post.links} className="mt-10" />

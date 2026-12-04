@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import Image from 'next/image'
+import PhotoCredit from '@/components/ui/PhotoCredit'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import type { TimelineBlock } from '@/lib/cms/types'
 import TimelineReveal from './TimelineReveal'
@@ -43,14 +44,17 @@ export default function Timeline({ block }: { block: TimelineBlock }) {
                   </ul>
                 )}
                 {item.image && (
-                  <Image
-                    src={item.image.url}
-                    alt={item.image.alt}
-                    width={item.image.width}
-                    height={item.image.height}
-                    sizes="(min-width: 768px) 36rem, 100vw"
-                    className="mt-5 w-full max-w-xl object-cover"
-                  />
+                  <div className="relative mt-5 max-w-xl">
+                    <Image
+                      src={item.image.url}
+                      alt={item.image.alt}
+                      width={item.image.width}
+                      height={item.image.height}
+                      sizes="(min-width: 768px) 36rem, 100vw"
+                      className="w-full object-cover"
+                    />
+                    <PhotoCredit image={item.image} />
+                  </div>
                 )}
               </div>
             </li>

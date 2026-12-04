@@ -1,5 +1,10 @@
 import type { Media } from '@/lib/cms/types'
 
+// Bildnachweise (credit): nur wo der Urheber belegt ist, aus den Bilddaten (EXIF) oder der Bildunterschrift der neuen Seite
+const CHRISTIN = 'Christin Trupp'
+const FABIAN = 'Fabian Hanso'
+const WAELLER = 'JSG Wäller United'
+
 // Mediathek: Bilder aus /public/images. Im CMS wird daraus die Sammlung media mit Upload.
 export const media = {
   fussballFinale: {
@@ -8,18 +13,21 @@ export const media = {
     width: 2560,
     height: 1707,
     focus: 'center 40%',
+    credit: CHRISTIN,
   },
   fussballHerren1: {
     url: '/images/fussball-herren-1.jpg',
     alt: 'Mannschaftsfoto der 1. Mannschaft der SG Ahrbach, Saison 2026/27',
     width: 2560,
     height: 1707,
+    credit: CHRISTIN,
   },
   fussballHerren2: {
     url: '/images/fussball-herren-2.jpg',
     alt: 'Mannschaftsfoto der 2. Mannschaft der SG Ahrbach, Saison 2026/27',
     width: 2560,
     height: 1707,
+    credit: CHRISTIN,
   },
   fussballFrauen: {
     url: '/images/fussball-frauen.jpg',
@@ -32,6 +40,7 @@ export const media = {
     alt: 'Gruppenfoto beim Jubiläum 50 Jahre Frauenfußball im TuS Ahrbach',
     width: 2560,
     height: 1707,
+    credit: CHRISTIN,
   },
   handballFrauen: {
     url: '/images/handball-frauen.jpg',
@@ -75,12 +84,14 @@ export const media = {
     width: 1000,
     height: 1250,
     focus: 'center 30%',
+    credit: FABIAN,
   },
   cupTeam: {
     url: '/images/cup/cup-team.jpg',
     alt: 'Eine Mannschaft in hellblauen Trikots posiert beim Ahrbach-Cup in der Halle',
     width: 1000,
     height: 1500,
+    credit: FABIAN,
   },
   sparkasse: {
     url: '/images/logo-sparkasse.svg',
@@ -117,41 +128,41 @@ export const media = {
   festivalGardeBuehne: { url: '/images/tanzfestival/garde-3.webp', alt: 'Die Garde in den neuen Kostümen auf der Bühne', width: 1200, height: 726 },
   festivalRose: { url: '/images/tanzfestival/bodenerbeatdancer-ul.webp', alt: 'Zwei Tänzerinnen mit Rose nach dem Auftritt', width: 800, height: 1067 },
   // SG Ahrbach (Fotos von der neuen Seite)
-  sgGesamt: { url: '/images/sg-ahrbach/sg-gesamt-2627.webp', alt: 'Gesamtaufstellung der SG Ahrbach mit 1. und 2. Mannschaft, Saison 2026/27', width: 1200, height: 800 },
-  sgErste: { url: '/images/sg-ahrbach/sg-erste-2627.webp', alt: 'Mannschaftsfoto der 1. Mannschaft der SG Ahrbach, Saison 2026/27', width: 934, height: 620 },
-  sgZweite: { url: '/images/sg-ahrbach/sg-zweite-2627.webp', alt: 'Mannschaftsfoto der 2. Mannschaft der SG Ahrbach, Saison 2026/27', width: 933, height: 699 },
-  sgFahne: { url: '/images/sg-ahrbach/sg-fahne.webp', alt: 'Eckfahne mit dem Logo der SG Ahrbach, Girod und Heiligenroth', width: 1200, height: 800 },
-  sgJubel: { url: '/images/sg-ahrbach/sg-jubel.webp', alt: 'Die SG Ahrbach jubelt gemeinsam nach dem Spiel', width: 1200, height: 800 },
+  sgGesamt: { url: '/images/sg-ahrbach/sg-gesamt-2627.webp', alt: 'Gesamtaufstellung der SG Ahrbach mit 1. und 2. Mannschaft, Saison 2026/27', width: 1200, height: 800, credit: CHRISTIN },
+  sgErste: { url: '/images/sg-ahrbach/sg-erste-2627.webp', alt: 'Mannschaftsfoto der 1. Mannschaft der SG Ahrbach, Saison 2026/27', width: 934, height: 620, credit: CHRISTIN },
+  sgZweite: { url: '/images/sg-ahrbach/sg-zweite-2627.webp', alt: 'Mannschaftsfoto der 2. Mannschaft der SG Ahrbach, Saison 2026/27', width: 933, height: 699, credit: CHRISTIN },
+  sgFahne: { url: '/images/sg-ahrbach/sg-fahne.webp', alt: 'Eckfahne mit dem Logo der SG Ahrbach, Girod und Heiligenroth', width: 1200, height: 800, credit: CHRISTIN },
+  sgJubel: { url: '/images/sg-ahrbach/sg-jubel.webp', alt: 'Die SG Ahrbach jubelt gemeinsam nach dem Spiel', width: 1200, height: 800, credit: CHRISTIN },
   sgAufstieg: { url: '/images/sg-ahrbach/sg-aufstieg-2025.webp', alt: 'Die Zweite der SG Ahrbach feiert 2025 den Aufstieg in die Kreisliga A', width: 1200, height: 800 },
-  sgTor: { url: '/images/sg-ahrbach/sg-tor.webp', alt: 'Spieler der SG Ahrbach nach einem Tor', width: 1200, height: 800 },
-  sgEcke: { url: '/images/sg-ahrbach/sg-ecke.webp', alt: 'Eckstoß der SG Ahrbach', width: 1200, height: 800 },
-  sgDuell: { url: '/images/sg-ahrbach/sg-duell.webp', alt: 'Zweikampf im Spiel der SG Ahrbach', width: 1200, height: 800 },
-  sgTempo: { url: '/images/sg-ahrbach/sg-tempo.webp', alt: 'Spieler der SG Ahrbach am Ball', width: 1200, height: 800 },
-  sgLinie: { url: '/images/sg-ahrbach/sg-linie.webp', alt: 'An der Seitenlinie der SG Ahrbach', width: 1200, height: 800 },
-  sgTorwart: { url: '/images/sg-ahrbach/sg-torwart.webp', alt: 'Torwart der SG Ahrbach beim Aufwärmen', width: 1200, height: 800 },
+  sgTor: { url: '/images/sg-ahrbach/sg-tor.webp', alt: 'Spieler der SG Ahrbach nach einem Tor', width: 1200, height: 800, credit: CHRISTIN },
+  sgEcke: { url: '/images/sg-ahrbach/sg-ecke.webp', alt: 'Eckstoß der SG Ahrbach', width: 1200, height: 800, credit: CHRISTIN },
+  sgDuell: { url: '/images/sg-ahrbach/sg-duell.webp', alt: 'Zweikampf im Spiel der SG Ahrbach', width: 1200, height: 800, credit: CHRISTIN },
+  sgTempo: { url: '/images/sg-ahrbach/sg-tempo.webp', alt: 'Spieler der SG Ahrbach am Ball', width: 1200, height: 800, credit: CHRISTIN },
+  sgLinie: { url: '/images/sg-ahrbach/sg-linie.webp', alt: 'An der Seitenlinie der SG Ahrbach', width: 1200, height: 800, credit: CHRISTIN },
+  sgTorwart: { url: '/images/sg-ahrbach/sg-torwart.webp', alt: 'Torwart der SG Ahrbach beim Aufwärmen', width: 1200, height: 800, credit: CHRISTIN },
   // JSG Wäller United (Fotos: JSG Wäller United, von der neuen Seite)
-  wuEinlaufen: { url: '/images/waeller-united/slide-wu.webp', alt: 'Die C-Jugend von Wäller United läuft ein', width: 1920, height: 1080 },
-  wuDuell: { url: '/images/waeller-united/wu-duell3.webp', alt: 'Zweikampf um den Ball, Wäller United im dunklen Trikot', width: 1000, height: 1279 },
-  wuWittlich: { url: '/images/waeller-united/wu-wittlich.webp', alt: 'Zweikampf der A-Jugend von Wäller United gegen Wittlich', width: 1000, height: 1250 },
-  wuTorwart: { url: '/images/waeller-united/wu-torwart.webp', alt: 'Torwart von Wäller United mit Ball unter dem Arm', width: 1000, height: 1327 },
-  wuAbend: { url: '/images/waeller-united/wu-abend.webp', alt: 'Spieler von Wäller United im Abendlicht', width: 1000, height: 1250 },
-  wuKreis: { url: '/images/waeller-united/wu-kreis.webp', alt: 'Die B-Jugend von Wäller United bildet vor dem Spiel einen Kreis', width: 1000, height: 1250 },
-  wuSmile: { url: '/images/waeller-united/wu-smile.webp', alt: 'Lachender Spieler von Wäller United nach dem Spiel', width: 1000, height: 1161 },
-  wuAJugend: { url: '/images/waeller-united/ajugend.webp', alt: 'Die A-Jugend der JSG Wäller United', width: 1200, height: 800 },
-  wuAJugendAktion: { url: '/images/waeller-united/ajugend-wu-2.webp', alt: 'Die A-Jugend der JSG Wäller United in Aktion', width: 800, height: 1200 },
-  wuAJugendImpression: { url: '/images/waeller-united/ajugend-wu-3.webp', alt: 'Impression von der A-Jugend der JSG Wäller United', width: 800, height: 1000 },
-  wuBJugend: { url: '/images/waeller-united/bjugend.webp', alt: 'Die B-Jugend der JSG Wäller United', width: 1200, height: 675 },
-  wuC1: { url: '/images/waeller-united/c1-jugend-1.webp', alt: 'Die C1 der Wäller United Ahrbach', width: 1200, height: 675 },
-  wuC1Spiel: { url: '/images/waeller-united/c1-jugend-2.webp', alt: 'Die C1 der JSG Wäller United im Spiel', width: 1200, height: 675 },
-  wuC1Eind: { url: '/images/waeller-united/c1-jugend-eind-1.webp', alt: 'Die C1 der Wäller United beim Mannschaftsausflug zu den Eindse Boys', width: 1200, height: 675 },
+  wuEinlaufen: { url: '/images/waeller-united/slide-wu.webp', alt: 'Die C-Jugend von Wäller United läuft ein', width: 1920, height: 1080, credit: WAELLER },
+  wuDuell: { url: '/images/waeller-united/wu-duell3.webp', alt: 'Zweikampf um den Ball, Wäller United im dunklen Trikot', width: 1000, height: 1279, credit: WAELLER },
+  wuWittlich: { url: '/images/waeller-united/wu-wittlich.webp', alt: 'Zweikampf der A-Jugend von Wäller United gegen Wittlich', width: 1000, height: 1250, credit: WAELLER },
+  wuTorwart: { url: '/images/waeller-united/wu-torwart.webp', alt: 'Torwart von Wäller United mit Ball unter dem Arm', width: 1000, height: 1327, credit: WAELLER },
+  wuAbend: { url: '/images/waeller-united/wu-abend.webp', alt: 'Spieler von Wäller United im Abendlicht', width: 1000, height: 1250, credit: WAELLER },
+  wuKreis: { url: '/images/waeller-united/wu-kreis.webp', alt: 'Die B-Jugend von Wäller United bildet vor dem Spiel einen Kreis', width: 1000, height: 1250, credit: WAELLER },
+  wuSmile: { url: '/images/waeller-united/wu-smile.webp', alt: 'Lachender Spieler von Wäller United nach dem Spiel', width: 1000, height: 1161, credit: WAELLER },
+  wuAJugend: { url: '/images/waeller-united/ajugend.webp', alt: 'Die A-Jugend der JSG Wäller United', width: 1200, height: 800, credit: FABIAN },
+  wuAJugendAktion: { url: '/images/waeller-united/ajugend-wu-2.webp', alt: 'Die A-Jugend der JSG Wäller United in Aktion', width: 800, height: 1200, credit: WAELLER },
+  wuAJugendImpression: { url: '/images/waeller-united/ajugend-wu-3.webp', alt: 'Impression von der A-Jugend der JSG Wäller United', width: 800, height: 1000, credit: WAELLER },
+  wuBJugend: { url: '/images/waeller-united/bjugend.webp', alt: 'Die B-Jugend der JSG Wäller United', width: 1200, height: 675, credit: WAELLER },
+  wuC1: { url: '/images/waeller-united/c1-jugend-1.webp', alt: 'Die C1 der Wäller United Ahrbach', width: 1200, height: 675, credit: WAELLER },
+  wuC1Spiel: { url: '/images/waeller-united/c1-jugend-2.webp', alt: 'Die C1 der JSG Wäller United im Spiel', width: 1200, height: 675, credit: WAELLER },
+  wuC1Eind: { url: '/images/waeller-united/c1-jugend-eind-1.webp', alt: 'Die C1 der Wäller United beim Mannschaftsausflug zu den Eindse Boys', width: 1200, height: 675, credit: WAELLER },
   vorstandsklausur: { url: '/images/verein/vorstandsklausur.jpg', alt: 'Der Vorstand des TuS Ahrbach bei der Vorstandsklausur', width: 850, height: 638 },
 } satisfies Record<string, Media>
 
 // Mannschaftsfotos, übernommen von der bisherigen Webseite
 export const teamMedia = {
-  herren3: { url: '/images/teams/herren-3.jpg', alt: 'Die 3. Mannschaft der SG Ahrbach', width: 2000, height: 1333 },
+  herren3: { url: '/images/teams/herren-3.jpg', alt: 'Die 3. Mannschaft der SG Ahrbach', width: 2000, height: 1333, credit: CHRISTIN },
   alteHerren: { url: '/images/teams/alte-herren.jpg', alt: 'Die Alten Herren des TuS Ahrbach beim Abendtraining', width: 2000, height: 1500 },
-  aJunioren: { url: '/images/teams/a-junioren.jpg', alt: 'Mannschaftsfoto der A-Junioren', width: 1920, height: 1280 },
+  aJunioren: { url: '/images/teams/a-junioren.jpg', alt: 'Mannschaftsfoto der A-Junioren', width: 1920, height: 1280, credit: FABIAN },
   bJunioren: { url: '/images/teams/b-junioren.jpg', alt: 'Mannschaftsfoto der B-Junioren der JSG Wäller United', width: 1599, height: 899 },
   cJunioren: { url: '/images/teams/c-junioren.jpg', alt: 'Die C-Junioren zu Besuch bei den Eindse Boys', width: 1000, height: 750 },
   dJunioren: { url: '/images/teams/d-junioren.jpg', alt: 'Mannschaftsfoto der D-Junioren der JSG Ahrbach', width: 640, height: 481 },

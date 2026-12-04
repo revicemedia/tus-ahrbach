@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import PhotoCredit from '@/components/ui/PhotoCredit'
 import Link from 'next/link'
 import Icon from '@/components/Icon/Icon'
 import { personAnchor } from '@/components/people/PersonCard'
@@ -30,6 +31,7 @@ export default async function Cards({ block }: { block: CardsBlock }) {
                     style={{ objectPosition: item.image.focus }}
                     className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
                   />
+                  <PhotoCredit image={item.image} />
                 </div>
               )}
               <div className="flex items-start justify-between gap-4">

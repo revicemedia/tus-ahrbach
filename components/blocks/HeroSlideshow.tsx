@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
+import PhotoCredit from '@/components/ui/PhotoCredit'
 import type { Media } from '@/lib/cms/types'
 
 // Anzeigedauer je Bild, passend zur Animation hero-progress in globals.css
@@ -62,6 +63,8 @@ export default function HeroSlideshow({ images, priority }: { images: Media[]; p
           ) : null,
         )}
       </div>
+
+      <PhotoCredit image={images[active]} className="right-2 bottom-2" />
 
       {/* Steuerung unten rechts, über dem Verlauf; die Leiste selbst lässt Klicks durch */}
       <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10">

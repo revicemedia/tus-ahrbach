@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import PhotoCredit from '@/components/ui/PhotoCredit'
 import Link from 'next/link'
 import Icon from '@/components/Icon/Icon'
 import { Section, SectionHeading } from '@/components/ui/Section'
@@ -27,6 +28,7 @@ export default async function Departments({ block }: { block: DepartmentsBlock }
                   className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
                 />
                 <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-navy via-navy/60 to-navy/0" />
+                <PhotoCredit image={department.image} className="top-2 right-2" />
                 <span className="mb-auto flex size-12 items-center justify-center bg-red text-white">
                   <Icon name={department.icon} className="size-7" />
                 </span>

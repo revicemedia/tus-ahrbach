@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import PhotoCredit from '@/components/ui/PhotoCredit'
 import { ActionLinks } from '@/components/ui/ActionLink'
 import type { HeroBlock } from '@/lib/cms/types'
 import HeroSlideshow from './HeroSlideshow'
@@ -27,6 +28,7 @@ function HomeHero({ block, priority }: { block: HeroBlock; priority: boolean }) 
           className="-z-20 animate-[hero-zoom_1.4s_ease-out_both] object-cover motion-reduce:animate-none"
         />
       )}
+      {images.length === 1 && <PhotoCredit image={block.image} className="right-2 bottom-2" />}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-navy via-navy/75 to-navy/20 lg:bg-linear-to-r lg:via-navy/60 lg:to-transparent" />
       <div className="mx-auto flex min-h-[34rem] max-w-7xl items-end px-6 pt-32 pb-16 lg:min-h-[min(44rem,calc(100svh-5rem))] lg:items-center lg:px-8 lg:py-24">
         <div className="max-w-2xl">
@@ -63,6 +65,7 @@ function PageHero({ block, priority }: { block: HeroBlock; priority: boolean }) 
           <div className="absolute inset-0 bg-linear-to-r from-navy via-navy/40 to-transparent" />
         </div>
       )}
+      <PhotoCredit image={block.image} className="right-2 bottom-2 hidden lg:block" />
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8">
         <div className="max-w-2xl">
           {block.eyebrow && <p className="text-xs font-semibold tracking-[0.25em] text-white/60 uppercase">{block.eyebrow}</p>}
