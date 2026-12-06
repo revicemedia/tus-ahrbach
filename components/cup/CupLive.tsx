@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Icon from '@/components/Icon/Icon'
 import type { CupCompetition, CupData, CupDayId, CupGame, CupGroupTable } from '@/lib/cup/types'
 
 // Live-Ansicht des Ahrbach-Cups: laufende Spiele, Spielplan und Tabellen.
@@ -69,6 +70,24 @@ function CupView({ data, ticks, stale }: { data: CupData; ticks: number; stale: 
   const shown = dayCompetitions.filter((entry) => !competition || entry.id === competition)
   const dayGames = data.games.filter((game) => game.day === day && (!competition || game.competition === competition))
   const winners = data.competitions.filter((entry) => entry.podium?.length)
+
+  // Angeklicktes Team: seine Begegnungen werden im Spielplan hervorgehoben, die übrigen treten zurück
+  const [selected, setSelected] = useState<Selected | null>(null)
+  const selectedGames = selected ? dayGames.filter((game) => involves(game, selected)).length : 0
+  // Auf- und zugeklappte Tabellen; ohne eigene Wahl sind laufende Gruppen offen, beendete zu
+  const [openTables, setOpenTables] = useState<Record<string, boolean>>({})
+  const tableKey = (competitionId: string, group: string) => `${competitionId}-${group}`
+  const isTableOpen = (competitionId: string, table: CupGroupTable) => openTables[tableKey(competitionId, table.group)] ?? !table.done
+  const setAllTables = (value: boolean) =>
+    setOpenTables((current) => ({ ...current, ...Object.fromEntries(shown.flatMap((entry) => entry.groups.map((table) => [tableKey(entry.id, table.group), value]))) }))
+
+  const selectTeam = (competitionId: string, team: string) => {
+    if (selected?.competition === competitionId && selected.team === team) return setSelected(null)
+    setSelected({ competition: competitionId, team })
+    // Gruppe des Teams aufklappen, damit man seine Tabellenzeile sieht
+    const table = competitions.get(competitionId)?.groups.find((entry) => entry.rows.some((row) => row.team === team))
+    if (table) setOpenTables((current) => ({ ...current, [tableKey(competitionId, table.group)]: true }))
+  }
 
   // Als Nächstes je Halle: laufendes Spiel oben, danach je 3 offene Spiele. Ist in einer Halle nichts mehr geplant,
   // bekommt die andere Halle 6 Plätze.
@@ -178,6 +197,7 @@ function CupView({ data, ticks, stale }: { data: CupData; ticks: number; stale: 
                 onClick={() => {
                   setDay(entry.id)
                   setCompetition(null)
+                  setSelected(null)
                 }}
                 className="-mb-px flex items-center gap-2 border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-blue uppercase transition-colors hover:text-navy aria-selected:border-red aria-selected:text-navy"
               >
@@ -209,21 +229,59 @@ function CupView({ data, ticks, stale }: { data: CupData; ticks: number; stale: 
           <div className="lg:col-span-7">
             <h3 className="text-xl font-extrabold tracking-tight text-navy uppercase">Spiele</h3>
             {!dayInfo.timesFixed && <p className="mt-2 text-sm text-slate-blue">Die genauen Anstoßzeiten und Hallen folgen.</p>}
+            {selected && selectedGames > 0 ? (
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-navy bg-navy/5 px-4 py-2.5 text-sm text-navy">
+                <span>
+                  <b>{selected.team}</b> · {selectedGames} {selectedGames === 1 ? 'Spiel' : 'Spiele'} hervorgehoben
+                </span>
+                <button type="button" onClick={() => setSelected(null)} className="ml-auto inline-flex items-center gap-1 font-semibold hover:text-red">
+                  <Icon name="close" className="size-4" />
+                  Aufheben
+                </button>
+              </div>
+            ) : (
+              <p className="mt-2 text-sm text-slate-blue">Tipp: Tippe auf ein Team, um seine Begegnungen hervorzuheben.</p>
+            )}
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {dayGames.map((game) => (
-                <GameRow key={game.id} game={game} competition={competitions.get(game.competition)} ticks={ticks} />
+                <GameRow
+                  key={game.id}
+                  game={game}
+                  competition={competitions.get(game.competition)}
+                  ticks={ticks}
+                  selected={selected}
+                  onSelectTeam={(team) => selectTeam(game.competition, team)}
+                />
               ))}
             </ul>
           </div>
           <div className="lg:col-span-5">
-            <h3 className="text-xl font-extrabold tracking-tight text-navy uppercase">Tabellen</h3>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 className="text-xl font-extrabold tracking-tight text-navy uppercase">Tabellen</h3>
+              <div className="flex gap-3 text-xs font-semibold text-slate-blue">
+                <button type="button" onClick={() => setAllTables(true)} className="hover:text-navy">
+                  Alle ausklappen
+                </button>
+                <button type="button" onClick={() => setAllTables(false)} className="hover:text-navy">
+                  Alle einklappen
+                </button>
+              </div>
+            </div>
             <div className="mt-4 space-y-8">
               {shown.map((entry) => (
                 <div key={entry.id}>
                   {shown.length > 1 && <p className="mb-3 text-xs font-semibold tracking-[0.15em] text-red uppercase">{entry.name}</p>}
-                  <div className="space-y-6">
+                  <div className="divide-y divide-line border-y border-line">
                     {entry.groups.map((table) => (
-                      <GroupTable key={table.group} table={table} />
+                      <GroupTable
+                        key={table.group}
+                        id={`tabelle-${tableKey(entry.id, table.group)}`}
+                        table={table}
+                        open={isTableOpen(entry.id, table)}
+                        onToggle={() => setOpenTables((current) => ({ ...current, [tableKey(entry.id, table.group)]: !isTableOpen(entry.id, table) }))}
+                        selectedTeam={selected?.competition === entry.id ? selected.team : null}
+                        onSelectTeam={(team) => selectTeam(entry.id, team)}
+                      />
                     ))}
                   </div>
                 </div>
@@ -291,7 +349,24 @@ function LiveCard({ game, competition, ticks, label }: { game: CupGame; competit
   )
 }
 
-function GameRow({ game, competition, ticks }: { game: CupGame; competition?: CupCompetition; ticks: number }) {
+type Selected = { competition: string; team: string }
+
+const involves = (game: CupGame, selected: Selected) =>
+  game.competition === selected.competition && (game.home.name === selected.team || game.away.name === selected.team)
+
+function GameRow({
+  game,
+  competition,
+  ticks,
+  selected,
+  onSelectTeam,
+}: {
+  game: CupGame
+  competition?: CupCompetition
+  ticks: number
+  selected: Selected | null
+  onSelectTeam: (team: string) => void
+}) {
   const live = game.status === 'live'
   const finished = game.status === 'finished' && game.score
   const homeWins = !!finished && (game.score!.home > game.score!.away || game.score!.penalties === 'home')
@@ -299,11 +374,15 @@ function GameRow({ game, competition, ticks }: { game: CupGame; competition?: Cu
   const draw = !!finished && !homeWins && !awayWins
   // Ergebnisfarbe: live rot, Sieger dunkel, Verlierer grau, Unentschieden beide dunkel
   const scoreClass = (wins: boolean) => (live ? 'text-red' : wins || draw ? 'text-navy' : 'text-slate-blue')
+  // Hervorhebung bei ausgewähltem Team: eigene Spiele markiert, alle anderen blass
+  const highlighted = !!selected && involves(game, selected)
+  const faded = !!selected && !highlighted
+  const team = selected?.competition === game.competition ? selected.team : null
   return (
     <li
-      className={`grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 py-3 ${
-        live ? '-mx-3 border-l-2 border-red bg-red/5 px-3' : game.status === 'cancelled' ? 'opacity-50' : ''
-      }`}
+      className={`grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 py-3 transition-opacity ${
+        live ? '-mx-3 border-l-2 border-l-red bg-red/5 px-3' : highlighted ? '-mx-3 border-l-2 border-l-navy bg-navy/5 px-3' : ''
+      } ${faded ? 'opacity-35' : game.status === 'cancelled' ? 'opacity-50' : ''}`}
     >
       <div className="text-sm tabular-nums">
         <p className="font-bold text-navy">{game.time ?? '–'}</p>
@@ -313,8 +392,8 @@ function GameRow({ game, competition, ticks }: { game: CupGame; competition?: Cu
         <p className="truncate text-xs text-slate-blue">
           {competition?.name} · {game.stageLabel}
         </p>
-        <TeamLine name={game.home.name} placeholder={game.home.placeholder} strong={homeWins || live} muted={awayWins} />
-        <TeamLine name={game.away.name} placeholder={game.away.placeholder} strong={awayWins || live} muted={homeWins} />
+        <TeamLine name={game.home.name} placeholder={game.home.placeholder} strong={homeWins || live} muted={awayWins} active={team === game.home.name} onSelect={onSelectTeam} />
+        <TeamLine name={game.away.name} placeholder={game.away.placeholder} strong={awayWins || live} muted={homeWins} active={team === game.away.name} onSelect={onSelectTeam} />
       </div>
       <div className="text-right text-sm tabular-nums">
         {live && (
@@ -337,23 +416,70 @@ function GameRow({ game, competition, ticks }: { game: CupGame; competition?: Cu
   )
 }
 
-function TeamLine({ name, placeholder, strong, muted }: { name: string; placeholder: boolean; strong: boolean; muted: boolean }) {
-  const tone = placeholder ? 'text-slate-blue italic' : strong ? 'font-extrabold text-navy' : muted ? 'font-semibold text-slate-blue' : 'font-semibold text-navy'
-  return <p className={`truncate text-sm ${tone}`}>{name}</p>
+function TeamLine({
+  name,
+  placeholder,
+  strong,
+  muted,
+  active = false,
+  onSelect,
+}: {
+  name: string
+  placeholder: boolean
+  strong: boolean
+  muted: boolean
+  active?: boolean
+  onSelect?: (team: string) => void
+}) {
+  const tone = placeholder
+    ? 'text-slate-blue italic'
+    : active
+      ? 'font-extrabold text-red'
+      : strong
+        ? 'font-extrabold text-navy'
+        : muted
+          ? 'font-semibold text-slate-blue'
+          : 'font-semibold text-navy'
+  // Platzhalter („Sieger Gruppe A“) sind kein Team und deshalb nicht anklickbar
+  if (placeholder || !onSelect) return <p className={`truncate text-sm ${tone}`}>{name}</p>
+  return (
+    <p className="truncate text-sm">
+      <button type="button" aria-pressed={active} onClick={() => onSelect(name)} className={`max-w-full truncate text-left hover:text-red hover:underline ${tone}`}>
+        {name}
+      </button>
+    </p>
+  )
 }
 
-function GroupTable({ table }: { table: CupGroupTable }) {
+function GroupTable({
+  id,
+  table,
+  open,
+  onToggle,
+  selectedTeam,
+  onSelectTeam,
+}: {
+  id: string
+  table: CupGroupTable
+  open: boolean
+  onToggle: () => void
+  selectedTeam: string | null
+  onSelectTeam: (team: string) => void
+}) {
   return (
     <div>
-      <div className="mb-2 flex items-baseline justify-between">
-        <h4 className="font-bold text-navy">Gruppe {table.group}</h4>
-        <span className="text-xs text-slate-blue">{table.done ? 'beendet' : `${table.played}/${table.total} Spiele`}</span>
-      </div>
-      <table className="w-full text-sm tabular-nums">
+      <h4>
+        <button type="button" aria-expanded={open} aria-controls={id} onClick={onToggle} className="group flex w-full items-center gap-3 py-3 text-left">
+          <span className="font-bold text-navy transition-colors group-hover:text-red">Gruppe {table.group}</span>
+          <span className="ml-auto text-xs text-slate-blue">{table.done ? 'beendet' : `${table.played}/${table.total} Spiele`}</span>
+          <Icon name="keyboard_arrow_down" className={`size-5 shrink-0 text-navy transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
+        </button>
+      </h4>
+      <table id={id} hidden={!open} className="mb-4 w-full text-sm tabular-nums">
         <caption className="sr-only">Tabelle Gruppe {table.group}</caption>
       <thead>
         <tr className="border-b border-line text-xs text-slate-blue">
-          <th className="w-6 py-1.5 text-left font-normal">#</th>
+          <th className="w-7 py-1.5 pl-1 text-left font-normal">#</th>
           <th className="py-1.5 text-left font-normal">Team</th>
           <th className="w-8 py-1.5 text-right font-normal" title="Spiele">Sp</th>
           <th className="w-14 py-1.5 text-right font-normal">Tore</th>
@@ -362,9 +488,21 @@ function GroupTable({ table }: { table: CupGroupTable }) {
       </thead>
       <tbody>
         {table.rows.map((row) => (
-          <tr key={row.team} className={`border-b border-line/60 ${row.withdrawn ? 'text-slate-blue line-through' : 'text-navy'}`}>
-            <td className="py-1.5 text-slate-blue">{row.position}</td>
-            <td className="max-w-0 truncate py-1.5 font-semibold">{row.team}</td>
+          <tr
+            key={row.team}
+            className={`border-b border-line/60 ${row.withdrawn ? 'text-slate-blue line-through' : 'text-navy'} ${row.team === selectedTeam ? 'bg-navy/5' : ''}`}
+          >
+            <td className="py-1.5 pl-1 text-slate-blue">{row.position}</td>
+            <td className="max-w-0 truncate py-1.5 font-semibold">
+              <button
+                type="button"
+                aria-pressed={row.team === selectedTeam}
+                onClick={() => onSelectTeam(row.team)}
+                className={`max-w-full truncate text-left hover:text-red hover:underline ${row.team === selectedTeam ? 'text-red' : ''}`}
+              >
+                {row.team}
+              </button>
+            </td>
             <td className="py-1.5 text-right">{row.played}</td>
             <td className="py-1.5 text-right">
               {row.goalsFor}:{row.goalsAgainst}
