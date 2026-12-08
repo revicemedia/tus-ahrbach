@@ -34,7 +34,10 @@ export const groups: Group[] = [
     ],
     contact: seniorenleitung,
     image: media.sgErste,
-    fussballDe: [{ type: 'table', id: 'd20db8e5-9be5-428c-9fc4-5d488567b727' }],
+    fussballDe: [
+      { type: 'table', id: 'd20db8e5-9be5-428c-9fc4-5d488567b727' },
+      { type: 'team-matches', id: '0b2639ba-a261-454c-9785-aa683e2b836f' },
+    ],
     teaser: 'Neustart in der Kreisliga A3: eine Mannschaft, die gerade wächst.',
     description: [
       { type: 'paragraph', text: 'Nach zwei Abstiegen und vielen Abgängen startet die Erste 2026/27 in der **Kreisliga A3** neu. Geblieben sind Herzblut an der Seitenlinie und ein klarer Plan: mit langem Atem stabil werden und die eigenen Jugendspieler Schritt für Schritt zu den Herren holen.' },
