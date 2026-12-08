@@ -15,20 +15,6 @@ export const media = {
     focus: 'center 40%',
     credit: CHRISTIN,
   },
-  fussballHerren1: {
-    url: '/images/fussball-herren-1.jpg',
-    alt: 'Mannschaftsfoto der 1. Mannschaft der SG Ahrbach, Saison 2026/27',
-    width: 2560,
-    height: 1707,
-    credit: CHRISTIN,
-  },
-  fussballHerren2: {
-    url: '/images/fussball-herren-2.jpg',
-    alt: 'Mannschaftsfoto der 2. Mannschaft der SG Ahrbach, Saison 2026/27',
-    width: 2560,
-    height: 1707,
-    credit: CHRISTIN,
-  },
   fussballFrauen: {
     url: '/images/fussball-frauen.jpg',
     alt: 'Die Fußballfrauen des TuS Ahrbach',
@@ -129,7 +115,7 @@ export const media = {
   festivalRose: { url: '/images/tanzfestival/bodenerbeatdancer-ul.webp', alt: 'Zwei Tänzerinnen mit Rose nach dem Auftritt', width: 800, height: 1067 },
   // SG Ahrbach (Fotos von der neuen Seite)
   sgGesamt: { url: '/images/sg-ahrbach/sg-gesamt-2627.webp', alt: 'Gesamtaufstellung der SG Ahrbach mit 1. und 2. Mannschaft, Saison 2026/27', width: 1200, height: 800, credit: CHRISTIN },
-  sgErste: { url: '/images/sg-ahrbach/sg-erste-2627.webp', alt: 'Mannschaftsfoto der 1. Mannschaft der SG Ahrbach, Saison 2026/27', width: 934, height: 620, credit: CHRISTIN },
+  sgErste: { url: '/images/sg-ahrbach/sg-erste-2627.jpg', alt: 'Mannschaftsfoto der 1. Mannschaft der SG Ahrbach, Saison 2026/27', width: 2560, height: 1707, credit: CHRISTIN },
   sgZweite: { url: '/images/sg-ahrbach/sg-zweite-2627.webp', alt: 'Mannschaftsfoto der 2. Mannschaft der SG Ahrbach, Saison 2026/27', width: 933, height: 699, credit: CHRISTIN },
   sgFahne: { url: '/images/sg-ahrbach/sg-fahne.webp', alt: 'Eckfahne mit dem Logo der SG Ahrbach, Girod und Heiligenroth', width: 1200, height: 800, credit: CHRISTIN },
   sgJubel: { url: '/images/sg-ahrbach/sg-jubel.webp', alt: 'Die SG Ahrbach jubelt gemeinsam nach dem Spiel', width: 1200, height: 800, credit: CHRISTIN },
@@ -160,7 +146,6 @@ export const media = {
 
 // Mannschaftsfotos, übernommen von der bisherigen Webseite
 export const teamMedia = {
-  herren3: { url: '/images/teams/herren-3.jpg', alt: 'Die 3. Mannschaft der SG Ahrbach', width: 2000, height: 1333, credit: CHRISTIN },
   alteHerren: { url: '/images/teams/alte-herren.jpg', alt: 'Die Alten Herren des TuS Ahrbach beim Abendtraining', width: 2000, height: 1500 },
   aJunioren: { url: '/images/teams/a-junioren.jpg', alt: 'Mannschaftsfoto der A-Junioren', width: 1920, height: 1280, credit: FABIAN },
   bJunioren: { url: '/images/teams/b-junioren.jpg', alt: 'Mannschaftsfoto der B-Junioren der JSG Wäller United', width: 1599, height: 899 },

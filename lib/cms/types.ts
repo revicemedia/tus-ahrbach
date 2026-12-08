@@ -360,6 +360,28 @@ export type CardsBlock = BlockBase & {
   tone?: 'white' | 'muted'
 }
 
+// Teamkacheln wie auf den Abteilungsseiten, z. B. die Mannschaften einer Spielgemeinschaft.
+// groups: Slugs der Mannschaften in dieser Reihenfolge; die Daten kommen aus der Sammlung „Mannschaften & Gruppen“.
+export type GroupTilesBlock = BlockBase & {
+  blockType: 'groupTiles'
+  eyebrow?: string
+  title: string
+  text?: string
+  groups: string[]
+  tone?: 'white' | 'muted'
+}
+
+// Kacheln mit Social-Media-Konten („Folge uns“), z. B. die Instagram-Kanäle einer Abteilung.
+// handle ohne @; der Link wird daraus gebaut.
+export type SocialLinksBlock = BlockBase & {
+  blockType: 'socialLinks'
+  eyebrow?: string
+  title: string
+  text?: string
+  items: { platform: 'instagram'; handle: string; name: string; description: string }[]
+  tone?: 'white' | 'muted'
+}
+
 export type PeopleBlock = BlockBase & {
   blockType: 'people'
   eyebrow?: string
@@ -507,6 +529,8 @@ export type Block =
   | EventListBlock
   | CallToActionBlock
   | CardsBlock
+  | GroupTilesBlock
+  | SocialLinksBlock
   | PeopleBlock
   | FeeTableBlock
   | DownloadsBlock

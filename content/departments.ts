@@ -74,6 +74,22 @@ export const departments: Department[] = [
       },
     ],
     leads: ['peter-olbrich', 'carlos-bauch', 'meike-roeser', 'olaf-stamm'],
+    layout: [
+      {
+        id: 'fb-instagram',
+        blockType: 'socialLinks',
+        eyebrow: 'Instagram',
+        title: 'Folge uns.',
+        text: 'Bilder, Spieltage und alles, was zwischen den Berichten passiert.',
+        items: [
+          { platform: 'instagram', handle: 'sgahrbach', name: 'SG Ahrbach', description: 'Herren' },
+          { platform: 'instagram', handle: 'waeller_united', name: 'Wäller United', description: 'Jugend A bis C' },
+          { platform: 'instagram', handle: 'msgmontabaurahrbach', name: 'MSG Montabaur/Ahrbach', description: 'Mädchen' },
+          { platform: 'instagram', handle: 'ahrbachcup', name: 'Ahrbach-Cup', description: 'Das Hallenturnier' },
+          { platform: 'instagram', handle: 'tus.ahrbach', name: 'TuS Ahrbach', description: 'Der ganze Verein' },
+        ],
+      },
+    ],
   },
   {
     slug: 'handball',

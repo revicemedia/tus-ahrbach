@@ -4,7 +4,8 @@
 const sportPages: Record<string, string> = {
   '1-mannschaft': 'fussball/herren-1',
   '2-mannschaft': 'fussball/herren-2',
-  '3-mannschaft': 'fussball/herren-3',
+  // die frühere Dritte spielt seit 2026/27 als 2. Mannschaft
+  '3-mannschaft': 'fussball/herren-2',
   '2994': 'fussball',
   foerderverein: 'fussball',
   'msg-ahrbach-montabaur': 'fussball',

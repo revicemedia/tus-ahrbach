@@ -1340,14 +1340,10 @@ export const pages: Page[] = [
       },
       {
         id: 'sg-mannschaften',
-        blockType: 'cards',
+        blockType: 'groupTiles',
         eyebrow: 'Saison 2026/27',
         title: 'Unsere Mannschaften.',
-        columns: 2,
-        items: [
-          { meta: 'Kreisliga A3', title: '1. Mannschaft', text: 'Trainer Lorenz Hommrich, Torwart Lars Trupp', image: media.sgErste, href: '/fussball/herren-1', note: 'Teamprofil' },
-          { meta: 'Kreisliga C5', title: '2. Mannschaft', text: 'Trainer Stevan Gardic, Olaf Stamm', image: media.sgZweite, href: '/fussball/herren-2', note: 'Teamprofil' },
-        ],
+        groups: ['herren-1', 'herren-2'],
       },
       {
         id: 'sg-neustart',
@@ -1439,16 +1435,10 @@ export const pages: Page[] = [
       },
       {
         id: 'wu-mannschaften',
-        blockType: 'cards',
+        blockType: 'groupTiles',
         eyebrow: 'Saison 2026/27',
         title: 'Unsere Mannschaften.',
-        columns: 4,
-        items: [
-          { meta: 'Rheinlandliga', title: 'A1-Jugend', text: 'Jahrgänge 2008 und 2009. Trainerteam Carlos Bauch, Fabian Hanso, Batuhan Zeybek.', image: media.wuAJugend, href: '/fussball/a1-junioren', note: 'Zum Team' },
-          { meta: 'Kombiliga 3', title: 'A2-Jugend', text: 'Jahrgänge 2008 und 2009. Trainerteam Stefan Baumann, Udo Kirschey. Heimspiele in Hundsangen.', image: media.wuAJugendImpression, href: '/fussball/a2-junioren', note: 'Zum Team' },
-          { meta: 'Kreisliga', title: 'B-Jugend', text: 'Jahrgänge 2010 und 2011. Trainerteam Julius Dillmann, Christian Gloning, Paul Hoffmann, Simon Stahl.', image: media.wuBJugend, href: '/fussball/b-junioren', note: 'Zum Team' },
-          { meta: 'Bezirksliga Ost', title: 'C1-Jugend', text: 'Jahrgänge 2012 und 2013. Trainerteam Marco Mai, Stephan Zerwas. Heimspiele in Heiligenroth.', image: media.wuC1, href: '/fussball/c-junioren', note: 'Zum Team' },
-        ],
+        groups: ['a1-junioren', 'a2-junioren', 'b-junioren', 'c-junioren'],
       },
       {
         id: 'wu-a-jugend',
