@@ -22,7 +22,7 @@ export default function Footer({ site }: { site: SiteSettings }) {
               </span>
             </p>
             <p>
-              <a href={`mailto:${site.email}`} className="flex gap-2 transition-colors hover:text-white">
+              <a href={`mailto:${site.email}`} className="flex items-center gap-2 transition-colors hover:text-white">
                 <Icon name="mail" className="size-5 shrink-0 text-white/40" />
                 {site.email}
               </a>

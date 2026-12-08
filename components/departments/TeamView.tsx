@@ -4,6 +4,7 @@ import PhotoCredit from '@/components/ui/PhotoCredit'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CoachList from '@/components/groups/CoachList'
+import FussballDeWidgets from '@/components/groups/FussballDeWidgets'
 import GroupTile from '@/components/groups/GroupTile'
 import Icon from '@/components/Icon/Icon'
 import PersonCard from '@/components/people/PersonCard'
@@ -121,6 +122,14 @@ export default async function TeamView({ abteilung, team }: { abteilung: string;
               <div>
                 <Eyebrow>Über das Team</Eyebrow>
                 <RichText content={group.description} className="mt-4 text-lg/8" />
+              </div>
+            )}
+
+            {/* bei jedem Fußballteam mit Liga; fehlende Widgets erscheinen ausgegraut */}
+            {Boolean(group.fussballDe?.length || (group.department === 'fussball' && group.league)) && (
+              <div>
+                <SectionHeading eyebrow="Saison & Liga" title="Tabelle & Spielplan" />
+                <FussballDeWidgets widgets={group.fussballDe ?? []} />
               </div>
             )}
 

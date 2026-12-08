@@ -80,8 +80,9 @@ export const site: SiteSettings = {
       ],
     },
     {
-      title: 'Partner',
+      title: 'Weiteres',
       links: [
+        { label: 'Förderverein SG Ahrbach', href: 'https://www.xn--frderverein-sga-8sb.de/', external: true },
         { label: 'Brinkenlauf', href: 'https://www.brinkenlauf.de', external: true },
       ],
     },

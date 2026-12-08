@@ -131,6 +131,16 @@ export type Group = {
   links?: LinkItem[]
   // z. B. 'Trainerin gesucht' oder 'Neue Spieler willkommen'
   notice?: string
+  // Widgets von fussball.de (Tabelle, Spielplan …), auf der Teamseite als Akkordeons
+  fussballDe?: FussballDeWidget[]
+}
+
+// Ein Widget von fussball.de. Aus dem Einbettungscode übernehmen: data-id → id, data-type → type
+// (z. B. 'table' für die Tabelle). title überschreibt die Überschrift, sonst passend zum Typ.
+export type FussballDeWidget = {
+  id: string
+  type: string
+  title?: string
 }
 
 export type PersonGroup = 'vorstand' | 'abteilungsleitung' | 'ehrenamt' | 'oeffentlichkeitsarbeit' | 'foto-video' | 'ahrbach-cup'

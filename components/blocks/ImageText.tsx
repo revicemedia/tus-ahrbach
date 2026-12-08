@@ -9,7 +9,7 @@ export default function ImageText({ block }: { block: ImageTextBlock }) {
   const imageLeft = block.imagePosition === 'left'
   const portrait = block.image.height > block.image.width
   return (
-    <Section tone={block.tone}>
+    <Section tone={block.tone} id={block.id}>
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className={`relative ${imageLeft ? '' : 'lg:order-last'} ${portrait ? 'mx-auto w-full max-w-sm' : ''}`}>
           {/* versetzter roter Rahmen als Markenakzent */}
