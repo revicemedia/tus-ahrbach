@@ -44,21 +44,24 @@ function EventRow({ event, past = false }: { event: ClubEvent; past?: boolean })
   const date = eventDateParts(event)
   return (
     <li className="grid grid-cols-[4.5rem_1fr] gap-5 p-5 sm:grid-cols-[5rem_1fr_auto] sm:items-center sm:gap-8 sm:p-6">
-      <div className={`flex aspect-square flex-col items-center justify-center text-white ${past ? 'bg-slate-blue' : 'bg-navy'}`}>
+      <div className={`flex aspect-square flex-col items-center justify-center rounded-inner text-white ${past ? 'bg-slate-blue' : 'bg-navy'}`}>
         <span className="text-2xl/7 font-extrabold tabular-nums">{date.day}</span>
         <span className="text-xs font-semibold tracking-wider uppercase">{date.month}</span>
       </div>
       <div>
         <h4 className="text-lg/6 font-extrabold tracking-tight text-navy">{event.title}</h4>
         <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-blue">
-          <span className="flex items-center gap-1.5">
-            <Icon name="calendar_month" className="size-4 text-navy/40" />
-            {formatEventRange(event)}
-            {event.time && `, ${event.time}`}
+          {/* Icon fest 16 px und auf Höhe der ersten Zeile (Zeilenhöhe 20 px → 2 px Versatz), auch wenn der Text umbricht */}
+          <span className="flex items-start gap-1.5">
+            <Icon name="calendar_month" className="mt-0.5 size-4 shrink-0 text-navy/40" />
+            <span>
+              {formatEventRange(event)}
+              {event.time && `, ${event.time}`}
+            </span>
           </span>
-          <span className="flex items-center gap-1.5">
-            <Icon name="location_on" className="size-4 text-navy/40" />
-            {event.location}
+          <span className="flex items-start gap-1.5">
+            <Icon name="location_on" className="mt-0.5 size-4 shrink-0 text-navy/40" />
+            <span>{event.location}</span>
           </span>
         </p>
         {event.description && !past && <p className="mt-2 text-sm/6 text-slate-blue">{event.description}</p>}
