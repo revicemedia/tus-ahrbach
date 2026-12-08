@@ -149,8 +149,7 @@ export const groups: Group[] = [
       { name: 'Udo Kirschey', role: 'trainer' },
     ],
     contact: jugendleitung,
-    // TODO: eigenes Mannschaftsfoto der A2
-    image: media.wuAJugendImpression,
+    // TODO: eigenes Mannschaftsfoto der A2. Bis dahin ohne Bild, Kachel und Teamseite zeigen den Platzhalter (Icon auf Navy).
     // TODO: Beispieltext, vom Trainerteam prüfen und anpassen lassen
     teaser: 'Spielpraxis für alle und das Sprungbrett in die A1 und den Herrenfußball.',
     description: [
