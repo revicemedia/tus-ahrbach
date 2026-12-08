@@ -12,7 +12,7 @@ export default function CoachList({ coaches }: { coaches: Coach[] }) {
       {squads.map((entry) => (
         <div key={entry.squad ?? 'team'}>
           {showSquads && entry.squad && <h3 className="mb-3 text-sm font-extrabold tracking-[0.15em] text-navy uppercase">{entry.squad}</h3>}
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {entry.coaches.map((coach) => (
               <li key={coach.name + coach.role}>
                 <PersonCard person={{ ...coach, role: coachLabel(coach) }} />

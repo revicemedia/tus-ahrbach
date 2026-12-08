@@ -132,22 +132,6 @@ export default async function TeamView({ abteilung, team }: { abteilung: string;
                 <FussballDeWidgets widgets={group.fussballDe ?? []} />
               </div>
             )}
-
-            <div>
-              <SectionHeading eyebrow="Trainerteam" title={group.coaches.length > 0 ? 'Eure Ansprechpartner' : 'Trainer gesucht'} />
-              {group.coaches.length > 0 ? (
-                <CoachList coaches={group.coaches} />
-              ) : (
-                <div className="space-y-6">
-                  <p className="text-slate-blue">Für diese Gruppe suchen wir aktuell Verstärkung im Trainerteam. Interesse? {group.contact ? 'Meldet euch hier:' : 'Meldet euch beim Verein.'}</p>
-                  {group.contact && (
-                    <div className="max-w-md">
-                      <PersonCard person={group.contact} />
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-26 lg:self-start">
@@ -181,6 +165,25 @@ export default async function TeamView({ abteilung, team }: { abteilung: string;
 
             <ActionLinks links={[{ label: 'Mitglied werden', href: '/mitglied-werden' }, ...(group.links ?? [])]} className="sm:flex-col" />
           </aside>
+        </div>
+      </Section>
+
+      {/* Ansprechpartner unten, über die volle Breite */}
+      <Section className="border-t border-line">
+        <div>
+          <SectionHeading eyebrow="Trainerteam" title={group.coaches.length > 0 ? 'Eure Ansprechpartner' : 'Trainer gesucht'} />
+          {group.coaches.length > 0 ? (
+            <CoachList coaches={group.coaches} />
+          ) : (
+            <div className="space-y-6">
+              <p className="text-slate-blue">Für diese Gruppe suchen wir aktuell Verstärkung im Trainerteam. Interesse? {group.contact ? 'Meldet euch hier:' : 'Meldet euch beim Verein.'}</p>
+              {group.contact && (
+                <div className="max-w-md">
+                  <PersonCard person={group.contact} />
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </Section>
 

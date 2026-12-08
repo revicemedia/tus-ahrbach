@@ -286,7 +286,7 @@ function Dropdown({
           <ul>
             {item.children?.map((child) => (
               <li key={child.label} data-bereich={bereichOf(child.href)}>
-                <Link href={child.href} className="group block rounded-btn px-4 py-3 transition-colors hover:bg-paper">
+                <Link href={child.href} className="group block rounded-inner px-4 py-3 transition-colors hover:bg-paper">
                   <span className="flex items-center justify-between text-sm font-bold text-navy group-hover:text-red">
                     <span className="flex items-center gap-2">
                       <BereichDot href={child.href} />
@@ -358,7 +358,7 @@ function MegaPanel({ id, item, news, onNavigate }: { id: string; item: NavItem; 
             <ul className="mt-4 grid grid-cols-2 gap-4">
               {news.map((post) => (
                 <li key={post.slug}>
-                  <Link href={`/aktuelles/${post.slug}`} className="group flex h-full flex-col overflow-hidden rounded-btn border border-line bg-white transition-colors hover:border-navy">
+                  <Link href={`/aktuelles/${post.slug}`} className="group flex h-full flex-col overflow-hidden rounded-inner border border-line bg-white transition-colors hover:border-navy">
                     <div className="relative aspect-[2/1] overflow-hidden bg-paper">
                       {post.image ? (
                         <Image
