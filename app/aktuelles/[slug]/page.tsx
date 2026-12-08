@@ -56,7 +56,7 @@ async function NewsPostPageContent({ params }: Pick<PageProps<'/aktuelles/[slug]
               Aktuelles
             </Link>
             <p className="mt-8 flex flex-wrap items-center gap-3 text-sm text-white/70">
-              <span className="bg-red px-2.5 py-1 text-xs font-semibold tracking-wide text-white uppercase">{newsCategoryLabels[post.category]}</span>
+              <span className="rounded-btn bg-red px-2.5 py-1 text-xs font-semibold tracking-wide text-white uppercase">{newsCategoryLabels[post.category]}</span>
               <time dateTime={post.date}>{formatDate(post.date)}</time>
             </p>
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-balance text-white uppercase sm:text-5xl">{post.title}</h1>

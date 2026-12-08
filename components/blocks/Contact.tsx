@@ -50,7 +50,7 @@ export default async function Contact({ block }: { block: ContactBlock }) {
                     href={social.href}
                     target="_blank"
                     rel="noopener"
-                    className="flex items-center gap-2 border border-line px-4 py-2.5 text-sm font-semibold transition-colors hover:border-navy"
+                    className="flex items-center gap-2 rounded-btn border border-line px-4 py-2.5 text-sm font-semibold transition-colors hover:border-navy"
                   >
                     {social.platform === 'instagram' ? <InstagramIcon className="size-5" /> : <FacebookIcon className="size-5" />}
                     {social.label}

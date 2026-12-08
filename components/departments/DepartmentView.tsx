@@ -45,6 +45,19 @@ export default async function DepartmentView({ abteilung }: { abteilung: string 
     teams: groups.filter((group) => group.team === partnership.name),
   }))
 
+  const leadList = (
+    <>
+      <h2 className="text-xs font-semibold tracking-[0.2em] text-red uppercase">Abteilungsleitung</h2>
+      <ul className="mt-4 space-y-3">
+        {leads.map((person) => (
+          <li key={person.id}>
+            <PersonCard person={person} compact />
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+
   return (
     <div data-bereich={department.slug}>
       <Hero
@@ -66,16 +79,8 @@ export default async function DepartmentView({ abteilung }: { abteilung: string 
             <Eyebrow>Über die Abteilung</Eyebrow>
             <RichText content={department.intro} className="mt-4 text-lg/8" />
           </div>
-          <aside>
-            <h2 className="text-xs font-semibold tracking-[0.2em] text-red uppercase">Abteilungsleitung</h2>
-            <ul className="mt-4 space-y-3">
-              {leads.map((person) => (
-                <li key={person.id}>
-                  <PersonCard person={person} compact />
-                </li>
-              ))}
-            </ul>
-          </aside>
+          {/* Desktop: neben dem Text. Mobil stünde sie zwischen Text und Teams und ginge unter, dort folgt sie unter den Mannschaften. */}
+          <aside className="hidden lg:block">{leadList}</aside>
         </div>
       </Section>
 
@@ -117,6 +122,12 @@ export default async function DepartmentView({ abteilung }: { abteilung: string 
           </section>
         ))}
       </div>
+
+      {leads.length > 0 && (
+        <aside className="border-t border-line lg:hidden">
+          <div className="mx-auto max-w-7xl px-6 py-14">{leadList}</div>
+        </aside>
+      )}
 
       {partnerships.length > 0 && (
         <section id="spielgemeinschaften" className="scroll-mt-32 border-t border-line">
@@ -176,7 +187,7 @@ function sectionId(title: string) {
 
 function PartnershipCard({ partnership, teams }: { partnership: Partnership; teams: Group[] }) {
   return (
-    <article className="flex h-full flex-col border border-line bg-white p-6">
+    <article className="flex h-full flex-col rounded-tile border border-line bg-white p-6">
       <p className="text-xs font-semibold tracking-[0.15em] text-red uppercase">{partnership.description}</p>
       <h3 className="mt-2 text-xl font-extrabold tracking-tight text-navy">{partnership.name}</h3>
       {partnership.text && <p className="mt-3 text-sm/6 text-slate-blue">{partnership.text}</p>}
@@ -191,7 +202,7 @@ function PartnershipCard({ partnership, teams }: { partnership: Partnership; tea
             <li key={team.slug}>
               <Link
                 href={`/${team.department}/${team.slug}`}
-                className="block border border-navy/20 px-2.5 py-1 text-xs font-semibold text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white"
+                className="block rounded-btn border border-navy/20 px-2.5 py-1 text-xs font-semibold text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white"
               >
                 {team.name}
               </Link>

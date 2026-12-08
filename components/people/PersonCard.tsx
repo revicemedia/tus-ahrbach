@@ -19,10 +19,10 @@ export default function PersonCard({ person, compact = false, anchor = false }: 
   return (
     <div
       id={anchor && 'id' in person ? personAnchor(person.id) : undefined}
-      className={`flex h-full scroll-mt-28 gap-4 border border-line bg-white transition-colors duration-500 target:border-red target:bg-red/5 target:ring-2 target:ring-red ${compact ? 'items-center p-4' : 'p-5'}`}
+      className={`flex h-full scroll-mt-28 gap-4 rounded-tile border border-line bg-white transition-colors duration-500 target:border-red target:bg-red/5 target:ring-2 target:ring-red ${compact ? 'items-center p-4' : 'p-5'}`}
     >
       {/* Immer Hochformat 3:4, mit und ohne Foto gleich groß */}
-      <div className={`relative aspect-[3/4] shrink-0 overflow-hidden bg-navy ${compact ? 'w-12' : 'w-20 self-start'}`}>
+      <div className={`relative aspect-[3/4] shrink-0 overflow-hidden rounded-inner bg-navy ${compact ? 'w-12' : 'w-20 self-start'}`}>
         {image ? (
           <Image src={image.url} alt="" fill sizes={compact ? '48px' : '80px'} style={{ objectPosition: image.focus }} className="object-cover" />
         ) : (

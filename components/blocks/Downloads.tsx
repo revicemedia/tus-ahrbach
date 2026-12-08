@@ -9,8 +9,8 @@ export default function Downloads({ block }: { block: DownloadsBlock }) {
       <ul className="grid gap-4 sm:grid-cols-2">
         {block.items.map((item) => (
           <li key={item.href}>
-            <a href={item.href} download className="group flex items-center gap-5 border border-line p-5 transition-colors hover:border-navy">
-              <span className="flex size-12 shrink-0 items-center justify-center bg-red text-white transition-colors group-hover:bg-navy">
+            <a href={item.href} download className="group flex items-center gap-5 rounded-tile border border-line p-5 transition-colors hover:border-navy">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-inner bg-red text-white transition-colors group-hover:bg-navy">
                 <Icon name="download" className="size-6" />
               </span>
               <span className="min-w-0 flex-1">

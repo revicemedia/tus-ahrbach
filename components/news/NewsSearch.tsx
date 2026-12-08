@@ -38,7 +38,7 @@ export default function NewsSearch({ items }: { items: SearchableNews[] }) {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Beiträge durchsuchen"
             autoComplete="off"
-            className="w-full border border-line bg-white py-2.5 pr-10 pl-10 text-base text-navy placeholder:text-slate-blue focus:border-navy focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="w-full rounded-btn border border-line bg-white py-2.5 pr-10 pl-10 text-base text-navy placeholder:text-slate-blue focus:border-navy focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
@@ -63,7 +63,7 @@ export default function NewsSearch({ items }: { items: SearchableNews[] }) {
           ))}
         </ul>
       ) : (
-        <div className="border border-line bg-paper px-6 py-12 text-center">
+        <div className="rounded-tile border border-line bg-paper px-6 py-12 text-center">
           <p className="font-semibold text-navy">Keine Beiträge zu „{query.trim()}“ gefunden.</p>
           <button type="button" onClick={() => setQuery('')} className="mt-3 text-sm font-semibold text-red transition-colors hover:text-navy">
             Suche zurücksetzen

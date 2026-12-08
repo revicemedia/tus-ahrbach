@@ -128,7 +128,7 @@ function CupView({ data, ticks, stale }: { data: CupData; ticks: number; stale: 
                     {hall.live.length > 0 && <p className="mt-5 text-xs font-semibold tracking-[0.25em] text-slate-blue uppercase">Danach</p>}
                     <ol className={`mt-3 grid gap-3 ${halls.length > 1 ? '' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
                       {hall.next.map((game) => (
-                        <li key={game.id} className="border border-line bg-white p-4">
+                        <li key={game.id} className="rounded-tile border border-line bg-white p-4">
                           <p className="flex justify-between gap-2 text-xs text-slate-blue">
                             <span className="font-semibold text-navy tabular-nums">{game.time} Uhr</span>
                             <span className="truncate">
@@ -166,7 +166,7 @@ function CupView({ data, ticks, stale }: { data: CupData; ticks: number; stale: 
           <Heading eyebrow="Siegerehrung" title="Die Platzierten" />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {winners.map((entry) => (
-              <li key={entry.id} className="border border-line p-5">
+              <li key={entry.id} className="rounded-tile border border-line p-5">
                 <p className="text-xs font-semibold tracking-[0.15em] text-red uppercase">{entry.name}</p>
                 <ol className="mt-3 space-y-1 text-sm">
                   {entry.podium!.map((team, index) => (
@@ -217,7 +217,7 @@ function CupView({ data, ticks, stale }: { data: CupData; ticks: number; stale: 
                 type="button"
                 aria-pressed={competition === id}
                 onClick={() => setCompetition(id)}
-                className="border border-line px-3 py-1.5 text-sm font-semibold text-navy transition-colors hover:border-navy aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white"
+                className="rounded-btn border border-line px-3 py-1.5 text-sm font-semibold text-navy transition-colors hover:border-navy aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white"
               >
                 {id ? competitions.get(id)?.name : 'Alle'}
               </button>
@@ -304,7 +304,7 @@ function LiveCard({ game, competition, ticks, label }: { game: CupGame; competit
   const seconds = elapsed(game, ticks)
   const total = game.durationMinutes * 60
   return (
-    <article className="border border-line bg-white">
+    <article className="overflow-hidden rounded-tile border border-line bg-white">
       <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-3 text-xs">
         <span className="flex items-center gap-2 font-semibold tracking-[0.15em] text-red uppercase">
           <LiveDot />

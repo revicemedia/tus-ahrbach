@@ -18,7 +18,7 @@ export default async function Departments({ block }: { block: DepartmentsBlock }
           const count = groups.filter((group) => group.department === department.slug).length
           return (
             <li key={department.slug} data-bereich={department.slug}>
-              <Link href={`/${department.slug}`} className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden bg-navy p-6 sm:aspect-[3/4]">
+              <Link href={`/${department.slug}`} className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-tile bg-navy p-6 sm:aspect-[3/4]">
                 <Image
                   src={department.image.url}
                   alt=""
@@ -28,8 +28,11 @@ export default async function Departments({ block }: { block: DepartmentsBlock }
                   className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
                 />
                 <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-navy via-navy/60 to-navy/0" />
-                <PhotoCredit image={department.image} className="top-2 right-2" />
-                <span className="mb-auto flex size-12 items-center justify-center bg-red text-white">
+                {/* Hover: zweiter Verlauf blendet ein und zieht das Blau bis nach oben (Verläufe selbst lassen sich nicht animieren) */}
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-navy via-navy/85 to-navy/65 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none" />
+                {/* rechts oben, bündig mit der Oberkante des Icons und mit gleichem Randabstand (p-6) */}
+                <PhotoCredit image={department.image} className="top-6 right-6" />
+                <span className="mb-auto flex size-12 items-center justify-center rounded-inner bg-red text-white">
                   <Icon name={department.icon} className="size-7" />
                 </span>
                 <p className="text-xs font-semibold tracking-[0.25em] text-white/70 uppercase">{count} Teams & Gruppen</p>
@@ -39,7 +42,6 @@ export default async function Departments({ block }: { block: DepartmentsBlock }
                   Mehr erfahren
                   <Icon name="arrow_forward" className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>
-                <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-red transition-transform duration-300 group-hover:scale-x-100" />
               </Link>
             </li>
           )

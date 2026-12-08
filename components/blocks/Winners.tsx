@@ -26,7 +26,7 @@ export default function Winners({ block }: { block: WinnersBlock }) {
             aria-selected={index === active}
             aria-controls={`${id}-panel`}
             onClick={() => setActive(index)}
-            className="border border-navy px-4 py-2 text-sm font-bold text-navy tabular-nums transition-colors hover:bg-navy hover:text-white aria-selected:bg-navy aria-selected:text-white"
+            className="rounded-btn border border-navy px-4 py-2 text-sm font-bold text-navy tabular-nums transition-colors hover:bg-navy hover:text-white aria-selected:bg-navy aria-selected:text-white"
           >
             {entry.year}
           </button>
@@ -37,7 +37,7 @@ export default function Winners({ block }: { block: WinnersBlock }) {
         <p className="text-sm font-semibold tracking-[0.15em] text-slate-blue uppercase">{edition.label}</p>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {edition.competitions.map((competition) => (
-            <li key={competition.name} className="border border-line bg-white p-5">
+            <li key={competition.name} className="rounded-tile border border-line bg-white p-5">
               <h3 className="text-sm font-extrabold tracking-[0.1em] text-navy uppercase">{competition.name}</h3>
               <ol className="mt-3 space-y-1.5">
                 {competition.places.map((team, index) => (

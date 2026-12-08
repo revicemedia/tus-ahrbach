@@ -35,7 +35,7 @@ export default function Footer({ site }: { site: SiteSettings }) {
                   href={social.href}
                   target="_blank"
                   rel="noopener"
-                  className="flex size-10 items-center justify-center border border-white/20 text-white/80 transition-colors hover:border-white hover:text-white"
+                  className="flex size-10 items-center justify-center rounded-btn border border-white/20 text-white/80 transition-colors hover:border-white hover:text-white"
                 >
                   <span className="sr-only">{social.platform === 'instagram' ? 'Instagram' : 'Facebook'}</span>
                   {social.platform === 'instagram' ? <InstagramIcon className="size-5" /> : <FacebookIcon className="size-5" />}

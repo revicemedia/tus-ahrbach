@@ -23,7 +23,7 @@ export default async function SponsorProfiles({ block }: { block: SponsorProfile
             <li key={sponsor.profile.slug}>
               <a
                 href={`#${sponsor.profile.slug}`}
-                className="block border border-navy px-4 py-2 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white"
+                className="block rounded-btn border border-navy px-4 py-2 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white"
               >
                 {sponsor.name}
               </a>
@@ -50,12 +50,12 @@ const angles = [
 function Profile({ sponsor }: { sponsor: Profiled }) {
   const { profile } = sponsor
   return (
-    <article id={profile.slug} className="scroll-mt-28 border border-line bg-white">
+    <article id={profile.slug} className="scroll-mt-28 overflow-hidden rounded-tile border border-line bg-white">
       <div className="grid lg:grid-cols-[20rem_1fr]">
         {/* Kopf: Logo, Name, Slogan, Eckdaten und Webseite */}
         <header className="flex flex-col border-b border-line p-6 lg:border-r lg:border-b-0 lg:p-8">
           {sponsor.logo && (
-            <div className="flex h-28 items-center justify-center border border-line p-5" style={{ background: sponsor.background }}>
+            <div className="flex h-28 items-center justify-center rounded-inner border border-line p-5" style={{ background: sponsor.background }}>
               <Image src={sponsor.logo.url} alt="" width={sponsor.logo.width} height={sponsor.logo.height} className="max-h-full w-auto max-w-full object-contain" />
             </div>
           )}

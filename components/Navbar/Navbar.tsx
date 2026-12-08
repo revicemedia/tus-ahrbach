@@ -92,7 +92,7 @@ export default function Navbar({ navigation, cta, latestNews }: { navigation: Na
           </ul>
 
           <div className="hidden lg:block">
-            <Link href={cta.href} className="bg-red px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy">
+            <Link href={cta.href} className="rounded-btn bg-red px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy">
               {cta.label}
             </Link>
           </div>
@@ -154,7 +154,7 @@ export default function Navbar({ navigation, cta, latestNews }: { navigation: Na
             </ul>
 
             <div className="mt-auto pt-10">
-              <Link href={cta.href} onClick={closeMobile} className="block bg-red px-4 py-3.5 text-center text-base font-semibold text-white">
+              <Link href={cta.href} onClick={closeMobile} className="block rounded-btn bg-red px-4 py-3.5 text-center text-base font-semibold text-white">
                 {cta.label}
               </Link>
             </div>
@@ -282,11 +282,11 @@ function Dropdown({
       </button>
       {open && news && <MegaPanel id={panelId} item={item} news={news} onNavigate={() => onOpenChange(false)} />}
       {open && !news && (
-        <div id={panelId} className="absolute top-full left-1/2 mt-3 w-80 -translate-x-1/2 border border-line bg-white p-2 shadow-xl shadow-navy/10">
+        <div id={panelId} className="absolute top-full left-1/2 mt-3 w-80 -translate-x-1/2 rounded-tile border border-line bg-white p-2 shadow-xl shadow-navy/10">
           <ul>
             {item.children?.map((child) => (
               <li key={child.label} data-bereich={bereichOf(child.href)}>
-                <Link href={child.href} className="group block px-4 py-3 transition-colors hover:bg-paper">
+                <Link href={child.href} className="group block rounded-btn px-4 py-3 transition-colors hover:bg-paper">
                   <span className="flex items-center justify-between text-sm font-bold text-navy group-hover:text-red">
                     <span className="flex items-center gap-2">
                       <BereichDot href={child.href} />
@@ -347,7 +347,7 @@ function MegaPanel({ id, item, news, onNavigate }: { id: string; item: NavItem; 
         </ul>
 
         {news.length > 0 && (
-          <div className="col-span-6 bg-paper p-5">
+          <div className="col-span-6 rounded-tile bg-paper p-5">
             <div className="flex items-baseline justify-between">
               <p className="text-xs font-semibold tracking-[0.25em] text-slate-blue uppercase">Neueste Beiträge</p>
               <Link href="/aktuelles" className="group inline-flex items-center gap-1 text-sm font-semibold text-navy transition-colors hover:text-red">
@@ -358,7 +358,7 @@ function MegaPanel({ id, item, news, onNavigate }: { id: string; item: NavItem; 
             <ul className="mt-4 grid grid-cols-2 gap-4">
               {news.map((post) => (
                 <li key={post.slug}>
-                  <Link href={`/aktuelles/${post.slug}`} className="group flex h-full flex-col border border-line bg-white transition-colors hover:border-navy">
+                  <Link href={`/aktuelles/${post.slug}`} className="group flex h-full flex-col overflow-hidden rounded-btn border border-line bg-white transition-colors hover:border-navy">
                     <div className="relative aspect-[2/1] overflow-hidden bg-paper">
                       {post.image ? (
                         <Image
@@ -375,7 +375,7 @@ function MegaPanel({ id, item, news, onNavigate }: { id: string; item: NavItem; 
                           <Logo />
                         </div>
                       )}
-                      <span className="absolute top-2 left-2 bg-red px-1.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-white uppercase">
+                      <span className="absolute top-2 left-2 rounded-[0.25rem] bg-red px-1.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-white uppercase">
                         {newsCategoryLabels[post.category]}
                       </span>
                     </div>

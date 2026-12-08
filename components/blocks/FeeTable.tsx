@@ -5,7 +5,7 @@ export default function FeeTable({ block }: { block: FeeTableBlock }) {
   return (
     <Section tone="muted">
       <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} />
-      <div className="overflow-hidden border border-line bg-white">
+      <div className="overflow-hidden rounded-tile border border-line bg-white">
         <table className="w-full text-left">
           <caption className="sr-only">{block.title}</caption>
           <thead className="bg-navy text-xs font-semibold tracking-[0.15em] text-white uppercase">

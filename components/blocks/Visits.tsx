@@ -28,7 +28,7 @@ export default function Visits({ block }: { block: VisitsBlock }) {
                 aria-selected={decade === active}
                 aria-controls={`${id}-panel`}
                 onClick={() => setActive(decade)}
-                className="flex items-baseline gap-2 border border-navy px-4 py-2 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white aria-selected:bg-navy aria-selected:text-white"
+                className="flex items-baseline gap-2 rounded-btn border border-navy px-4 py-2 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white aria-selected:bg-navy aria-selected:text-white"
               >
                 {decadeLabel(decade)}
                 <span className="text-xs font-semibold opacity-60">{count}</span>

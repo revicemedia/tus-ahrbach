@@ -33,7 +33,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="de" data-scroll-behavior="smooth" className={`${googleSansFlex.className} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <a href="#inhalt" className="sr-only z-50 bg-red px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+        <a href="#inhalt" className="sr-only z-50 rounded-btn bg-red px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
           Zum Inhalt springen
         </a>
         <Navbar navigation={site.navigation} cta={site.cta} latestNews={latestNews} />

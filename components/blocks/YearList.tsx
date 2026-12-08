@@ -45,7 +45,7 @@ export default function YearList({ block }: { block: YearListBlock }) {
               {column.map((item) => {
                 const isCurrent = item === current
                 return (
-                  <li key={item.year} className={`flex items-baseline gap-4 border-b border-white/10 py-2.5 ${isCurrent ? '-mx-3 border-transparent bg-red px-3' : ''}`}>
+                  <li key={item.year} className={`flex items-baseline gap-4 border-b border-white/10 py-2.5 ${isCurrent ? '-mx-3 rounded-btn border-transparent bg-red px-3' : ''}`}>
                     <span className={`w-16 shrink-0 text-sm font-semibold tabular-nums ${isCurrent ? 'tracking-[0.1em] text-white uppercase' : 'text-white/45'}`}>{item.year}</span>
                     <span className={`font-bold ${isCurrent ? 'text-white' : 'text-white/90'}`}>{item.title}</span>
                   </li>

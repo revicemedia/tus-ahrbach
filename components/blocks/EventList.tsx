@@ -17,19 +17,19 @@ export default async function EventList({ block }: { block: EventListBlock }) {
         action={block.showAllLink && <ActionLink link={{ label: 'Alle Termine', href: '/termine' }} variant="text" />}
       />
       {shown.length > 0 ? (
-        <ul className="divide-y divide-line border border-line bg-white">
+        <ul className="divide-y divide-line overflow-hidden rounded-tile border border-line bg-white">
           {shown.map((event) => (
             <EventRow key={event.slug} event={event} />
           ))}
         </ul>
       ) : (
-        <p className="border border-line bg-white p-6 text-slate-blue">Aktuell stehen keine Termine an. Schaut bald wieder vorbei!</p>
+        <p className="rounded-tile border border-line bg-white p-6 text-slate-blue">Aktuell stehen keine Termine an. Schaut bald wieder vorbei!</p>
       )}
 
       {block.showPast && past.length > 0 && (
         <div className="mt-14">
           <h3 className="text-lg font-extrabold tracking-tight uppercase">Rückblick</h3>
-          <ul className="mt-4 divide-y divide-line border border-line bg-white opacity-80">
+          <ul className="mt-4 divide-y divide-line overflow-hidden rounded-tile border border-line bg-white opacity-80">
             {past.map((event) => (
               <EventRow key={event.slug} event={event} past />
             ))}

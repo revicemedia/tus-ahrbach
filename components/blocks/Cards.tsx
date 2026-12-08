@@ -36,7 +36,7 @@ export default async function Cards({ block }: { block: CardsBlock }) {
               )}
               <div className="flex items-start justify-between gap-4">
                 {item.icon && (
-                  <span className="flex size-12 items-center justify-center bg-navy text-white transition-colors group-hover:bg-red">
+                  <span className="flex size-12 items-center justify-center rounded-inner bg-navy text-white transition-colors group-hover:bg-red">
                     <Icon name={item.icon} className="size-6" />
                   </span>
                 )}
@@ -69,7 +69,7 @@ export default async function Cards({ block }: { block: CardsBlock }) {
               )}
             </>
           )
-          const classes = 'group flex h-full flex-col border border-line bg-white p-6 transition-colors'
+          const classes = 'group flex h-full flex-col overflow-hidden rounded-tile border border-line bg-white p-6 transition-colors'
           return (
             <li key={item.title}>
               {item.href ? (

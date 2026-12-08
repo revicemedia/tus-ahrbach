@@ -7,7 +7,7 @@ import { formatDate, newsCategoryLabels } from '@/lib/format'
 
 export default function NewsCard({ post }: { post: NewsPost }) {
   return (
-    <article className="group relative flex h-full flex-col border border-line bg-white transition-colors hover:border-navy">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-tile border border-line bg-white transition-colors hover:border-navy">
       <div className="relative aspect-[16/10] overflow-hidden bg-paper">
         {post.image ? (
           <Image
@@ -25,7 +25,7 @@ export default function NewsCard({ post }: { post: NewsPost }) {
           </div>
         )}
         <PhotoCredit image={post.image} />
-        <span className="absolute top-4 left-4 bg-red px-2.5 py-1 text-xs font-semibold tracking-wide text-white uppercase">{newsCategoryLabels[post.category]}</span>
+        <span className="absolute top-4 left-4 rounded-inner bg-red px-2.5 py-1 text-xs font-semibold tracking-wide text-white uppercase">{newsCategoryLabels[post.category]}</span>
       </div>
       <div className="flex flex-1 flex-col p-6">
         <time dateTime={post.date} className="text-sm text-slate-blue">

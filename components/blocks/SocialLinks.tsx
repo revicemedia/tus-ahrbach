@@ -15,7 +15,7 @@ export default function SocialLinks({ block }: { block: SocialLinksBlock }) {
               href={`https://www.instagram.com/${item.handle}/`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full flex-col border border-line bg-white p-5 transition-colors hover:border-navy hover:bg-navy hover:text-white"
+              className="group flex h-full flex-col rounded-tile border border-line bg-white p-5 transition-colors hover:border-navy hover:bg-navy hover:text-white"
             >
               <span className="flex items-center justify-between text-red transition-colors group-hover:text-white">
                 <InstagramIcon className="size-6" />

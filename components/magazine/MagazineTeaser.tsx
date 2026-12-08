@@ -54,7 +54,7 @@ export default function MagazineTeaser({ magazine, block }: { magazine: Magazine
               className="w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
             />
             <span className="absolute inset-0 flex items-center justify-center bg-navy/0 transition-colors group-hover:bg-navy/40">
-              <span className="flex items-center gap-2 bg-white px-4 py-2.5 text-sm font-semibold text-navy opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="flex items-center gap-2 rounded-btn bg-white px-4 py-2.5 text-sm font-semibold text-navy opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 <Icon name="menu_book" className="size-5" />
                 Online lesen
               </span>
@@ -68,7 +68,7 @@ export default function MagazineTeaser({ magazine, block }: { magazine: Magazine
           {block.text && <p className="mt-5 text-base/7 text-pretty text-slate-blue sm:text-lg/8">{block.text}</p>}
           <ul className="mt-6 flex flex-wrap gap-2">
             {[`Saison ${magazine.season}`, `${magazine.pageCount} Seiten`, `PDF ${magazine.pdf.size}`].map((fact) => (
-              <li key={fact} className="border border-line bg-white px-3 py-1 text-xs font-semibold text-slate-blue">
+              <li key={fact} className="rounded-btn border border-line bg-white px-3 py-1 text-xs font-semibold text-slate-blue">
                 {fact}
               </li>
             ))}
@@ -77,7 +77,7 @@ export default function MagazineTeaser({ magazine, block }: { magazine: Magazine
             <button
               type="button"
               onClick={(event) => open(1, event.currentTarget)}
-              className="inline-flex items-center justify-center gap-2 bg-red px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy"
+              className="inline-flex items-center justify-center gap-2 rounded-btn bg-red px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy"
             >
               <Icon name="menu_book" className="size-5" />
               Online lesen
@@ -85,7 +85,7 @@ export default function MagazineTeaser({ magazine, block }: { magazine: Magazine
             <a
               href={magazine.pdf.url}
               download
-              className="inline-flex items-center justify-center gap-2 border border-navy px-5 py-3 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-btn border border-navy px-5 py-3 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
             >
               <Icon name="download" className="size-5" />
               PDF herunterladen

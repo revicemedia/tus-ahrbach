@@ -37,7 +37,7 @@ export default function Timeline({ block }: { block: TimelineBlock }) {
                 {item.tags && (
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {item.tags.map((tag) => (
-                      <li key={tag} className="border border-line px-2.5 py-1 text-xs font-medium text-navy">
+                      <li key={tag} className="rounded-btn border border-line px-2.5 py-1 text-xs font-medium text-navy">
                         {tag}
                       </li>
                     ))}

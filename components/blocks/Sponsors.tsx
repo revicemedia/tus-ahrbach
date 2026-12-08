@@ -31,7 +31,7 @@ export default async function Sponsors({ block }: { block: SponsorsBlock }) {
           ))}
           <div className="flex min-w-0 flex-col">
             <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-slate-blue uppercase">Partner und Förderer</p>
-            <div className="group flex flex-1 flex-col justify-center gap-3 border border-line bg-paper py-5">
+            <div className="group flex flex-1 flex-col justify-center gap-3 overflow-hidden rounded-tile border border-line bg-paper py-5">
               {rows.map((row, index) => (
                 <Marquee key={index} items={row.map((sponsor) => sponsor.name)} reverse={index === 1} />
               ))}
@@ -75,7 +75,7 @@ function SponsorTile({ sponsor, large = false }: { sponsor: Sponsor; large?: boo
       {sponsor.description && <p className="mt-1 text-sm text-slate-blue">{sponsor.description}</p>}
     </div>
   )
-  const classes = 'group block h-full border border-line bg-white transition-colors'
+  const classes = 'group block h-full overflow-hidden rounded-tile border border-line bg-white transition-colors'
   return sponsor.url ? (
     <a href={sponsor.url} target="_blank" rel="noopener" title={`${sponsor.name}: zur Webseite`} className={`${classes} hover:border-navy`}>
       {body}

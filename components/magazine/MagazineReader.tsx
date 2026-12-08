@@ -117,7 +117,7 @@ export default function MagazineReader({ magazine, initialPage, onClose }: { mag
   const alignSingle = spread[0] === 1 ? 'justify-end' : 'justify-start'
   const label = spread.length === 2 ? `Seiten ${spread[0]}–${spread[1]}` : `Seite ${spread[0]}`
   const neighbours = [...(spreads[index - 1] ?? []), ...(spreads[index + 1] ?? [])]
-  const toolButton = 'inline-flex size-10 items-center justify-center gap-2 border border-white/20 transition-colors hover:bg-white/10 sm:w-auto sm:px-3'
+  const toolButton = 'inline-flex size-10 items-center justify-center gap-2 rounded-btn border border-white/20 transition-colors hover:bg-white/10 sm:w-auto sm:px-3'
 
   return (
     <div role="dialog" aria-modal="true" aria-label={magazine.title} className="fixed inset-0 z-50 flex flex-col bg-navy text-white">
@@ -226,7 +226,7 @@ function NavButton({ direction, disabled, onClick }: { direction: 'prev' | 'next
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center border border-white/20 bg-navy/80 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-navy disabled:pointer-events-none disabled:opacity-0 ${
+      className={`absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-btn border border-white/20 bg-navy/80 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-navy disabled:pointer-events-none disabled:opacity-0 ${
         direction === 'prev' ? 'left-2 sm:left-4' : 'right-2 sm:right-4'
       }`}
     >

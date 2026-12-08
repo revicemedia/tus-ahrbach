@@ -33,7 +33,7 @@ export default function CallToAction({ block }: { block: CallToActionBlock }) {
           {block.facts && (
             <ul className="mt-6 flex flex-wrap gap-2">
               {block.facts.map((fact) => (
-                <li key={fact} className="border border-white/30 px-3 py-1 text-xs font-medium text-white/90">
+                <li key={fact} className="rounded-btn border border-white/30 px-3 py-1 text-xs font-medium text-white/90">
                   {fact}
                 </li>
               ))}

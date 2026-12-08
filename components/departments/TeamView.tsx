@@ -66,7 +66,7 @@ export default async function TeamView({ abteilung, team }: { abteilung: string;
               {department.name} · {group.section}
             </p>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-balance text-white uppercase sm:text-6xl">{group.name}</h1>
-            {group.notice && <p className="mt-5 inline-block bg-red px-3 py-1.5 text-sm font-semibold text-white">{group.notice}</p>}
+            {group.notice && <p className="mt-5 inline-block rounded-btn bg-red px-3 py-1.5 text-sm font-semibold text-white">{group.notice}</p>}
             {group.teaser && <p className="mt-5 max-w-xl text-base/7 text-white/75 sm:text-lg/8">{group.teaser}</p>}
             {facts.length > 0 && (
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-6 sm:grid-cols-3">
@@ -142,7 +142,7 @@ export default async function TeamView({ abteilung, team }: { abteilung: string;
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-26 lg:self-start">
-            <div className="border border-line bg-paper p-6">
+            <div className="rounded-tile border border-line bg-paper p-6">
               <h2 className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-red uppercase">
                 <Icon name="schedule" className="size-4" />
                 Training

@@ -11,7 +11,7 @@ export default function GroupTile({ group, fallbackIcon }: { group: Group; fallb
   const lead = groupCoaches(group.coaches)[0]?.coaches[0]
 
   return (
-    <article data-bereich={group.department} className="group relative flex h-full flex-col border border-line bg-white transition-colors hover:border-navy">
+    <article data-bereich={group.department} className="group relative flex h-full flex-col overflow-hidden rounded-tile border border-line bg-white transition-colors hover:border-navy">
       <div className="relative aspect-[3/2] overflow-hidden bg-navy">
         {group.image ? (
           <Image
@@ -28,8 +28,8 @@ export default function GroupTile({ group, fallbackIcon }: { group: Group; fallb
             <Icon name={fallbackIcon} className="size-20 text-white/15" />
           </div>
         )}
-        {group.team && <span className="absolute bottom-0 left-0 bg-navy/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">{group.team}</span>}
-        {group.notice && <span className="absolute top-3 right-3 bg-red px-2.5 py-1 text-xs font-semibold text-white">{group.notice}</span>}
+        {group.team && <span className="absolute bottom-0 left-0 rounded-tr-inner bg-navy/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">{group.team}</span>}
+        {group.notice && <span className="absolute top-3 right-3 rounded-inner bg-red px-2.5 py-1 text-xs font-semibold text-white">{group.notice}</span>}
         <PhotoCredit image={group.image} />
       </div>
 
@@ -42,7 +42,6 @@ export default function GroupTile({ group, fallbackIcon }: { group: Group; fallb
           </Link>
         </h3>
         {facts.length > 0 && <p className="mt-1 text-sm text-slate-blue">{facts.join(' · ')}</p>}
-        {group.teaser && <p className="mt-3 text-sm/6 text-slate-blue">{group.teaser}</p>}
 
         {/* Trainingszeiten stehen bewusst nur auf der Teamseite */}
         <div className="mt-auto pt-5">

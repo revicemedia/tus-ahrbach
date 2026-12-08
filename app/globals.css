@@ -11,6 +11,12 @@
   --color-paper: #f6f5f2;
   --color-line: #e7e5e0;
 
+  /* Rundungen: Kacheln außen, Buttons und Chips, Elemente in Kacheln.
+     Innen = außen minus Abstand zum Rand, damit die Bögen parallel laufen (z. B. Badge 10 px vom Rand: 16 − 10 = 6). */
+  --radius-tile: 1rem;
+  --radius-btn: 0.5rem;
+  --radius-inner: 0.375rem;
+
   /* Laufband (Sponsoren): Inhalt liegt doppelt nebeneinander, nach der halben Breite beginnt er nahtlos von vorn.
      Die Dauer setzt die Komponente passend zur Anzahl der Einträge. */
   --animate-marquee: marquee 60s linear infinite;

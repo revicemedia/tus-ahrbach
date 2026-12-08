@@ -86,21 +86,6 @@ export const groups: Group[] = [
       { type: 'paragraph', text: 'Heute spielt das Team als FSG Sportfreundinnen Ahrbach-Höhr-Grenzhausen in der Bezirksliga. Neue Spielerinnen sind jederzeit willkommen!' },
     ],
   },
-  {
-    slug: 'alte-herren',
-    department: 'fussball',
-    section: 'Alte Herren',
-    name: 'Alte Herren',
-    audience: 'erwachsene',
-    sessions: [{ day: 'fr', start: '19:30', location: 'Heiligenroth bzw. Ruppach-Goldhausen', note: 'im Winter ab 20:00 Uhr' }],
-    coaches: [{ name: 'Olaf Stamm', role: 'kontakt', label: 'Abteilungsleiter', phone: '02602 917191', email: 'alteherren@tus-ahrbach.de' }],
-    image: teamMedia.alteHerren,
-    teaser: 'Kicken, Geselligkeit und Engagement für den guten Zweck.',
-    description: [
-      { type: 'paragraph', text: 'Jeden Freitagabend wird gekickt, danach gehört das gesellige Beisammensein dazu. Zur Abteilungsleitung gehören Olaf Stamm, Peter Olbrich, Volker Wetzlar, Wolfgang Schmitt, Frank Schreiner und Marc Schaaf.' },
-      { type: 'paragraph', text: 'Jedes Jahr richten die Alten Herren den **Kirmesfrühschoppen** am Sportlerheim aus. 2025 gingen 3.500 € an den ambulanten Kinder- und Jugendhospizdienst Westerwald.' },
-    ],
-  },
 
   // ---------- Fußball: Junioren ----------
   {
@@ -353,6 +338,23 @@ export const groups: Group[] = [
     sessions: [],
     coaches: [{ name: 'Stefan Plitz', role: 'trainer', phone: '0171 2671462', email: 'st.plitz@ffc-montabaur.de' }],
     image: teamMedia.eJuniorinnen,
+  },
+
+  // ---------- Fußball: Alte Herren (bewusst zuletzt) ----------
+  {
+    slug: 'alte-herren',
+    department: 'fussball',
+    section: 'Alte Herren',
+    name: 'Alte Herren',
+    audience: 'erwachsene',
+    sessions: [{ day: 'fr', start: '19:30', location: 'Heiligenroth bzw. Ruppach-Goldhausen', note: 'im Winter ab 20:00 Uhr' }],
+    coaches: [{ name: 'Olaf Stamm', role: 'kontakt', label: 'Abteilungsleiter', phone: '02602 917191', email: 'alteherren@tus-ahrbach.de' }],
+    image: teamMedia.alteHerren,
+    teaser: 'Kicken, Geselligkeit und Engagement für den guten Zweck.',
+    description: [
+      { type: 'paragraph', text: 'Jeden Freitagabend wird gekickt, danach gehört das gesellige Beisammensein dazu. Zur Abteilungsleitung gehören Olaf Stamm, Peter Olbrich, Volker Wetzlar, Wolfgang Schmitt, Frank Schreiner und Marc Schaaf.' },
+      { type: 'paragraph', text: 'Jedes Jahr richten die Alten Herren den **Kirmesfrühschoppen** am Sportlerheim aus. 2025 gingen 3.500 € an den ambulanten Kinder- und Jugendhospizdienst Westerwald.' },
+    ],
   },
 
   // ---------- Handball ----------
