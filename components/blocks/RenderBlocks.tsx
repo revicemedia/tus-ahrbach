@@ -24,6 +24,7 @@ import BarChart from './BarChart'
 import Visits from './Visits'
 import SponsorProfiles from './SponsorProfiles'
 import SocialLinks from './SocialLinks'
+import YearList from './YearList'
 
 // Zuordnung blockType → Komponente. Ein neuer Block braucht: Typ in lib/cms/types.ts,
 // Komponente hier eintragen und (später) die Block-Definition im CMS.
@@ -39,6 +40,7 @@ const components: { [Type in BlockType]: ComponentType<{ block: Extract<Block, {
   cards: Cards,
   groupTiles: GroupTiles,
   socialLinks: SocialLinks,
+  yearList: YearList,
   people: People,
   feeTable: FeeTable,
   downloads: Downloads,

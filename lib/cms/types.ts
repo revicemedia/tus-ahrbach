@@ -444,6 +444,18 @@ export type TimelineBlock = BlockBase & {
   }[]
 }
 
+// Jahresliste als Plakat: je Eintrag nur Jahr und Stichwort, z. B. die Show-Themen einer Tanzgruppe.
+// Für ausführliche Geschichte mit Text und Bild gibt es den Block timeline.
+export type YearListBlock = BlockBase & {
+  blockType: 'yearList'
+  eyebrow?: string
+  title: string
+  text?: string
+  items: { year: string; title: string }[]
+  // Foto zum letzten Eintrag (meist „Jetzt“), steht neben der Liste
+  image?: Media
+}
+
 // Siegerlisten mit Reitern je Jahr, z. B. für die Geschichte des Ahrbach-Cups
 export type WinnersBlock = BlockBase & {
   blockType: 'winners'
@@ -542,6 +554,7 @@ export type Block =
   | FlipbookBlock
   | WinnersBlock
   | GalleryBlock
+  | YearListBlock
   | BarChartBlock
   | VisitsBlock
 
