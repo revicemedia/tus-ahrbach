@@ -286,7 +286,7 @@ function Dropdown({
           <ul>
             {item.children?.map((child) => (
               <li key={child.label} data-bereich={bereichOf(child.href)}>
-                <Link href={child.href} className="group block rounded-inner px-4 py-3 transition-colors hover:bg-paper">
+                <Link href={child.href} className="group block rounded-inner p-3 transition-colors hover:bg-paper">
                   <span className="flex items-center justify-between text-sm font-bold text-navy group-hover:text-red">
                     <span className="flex items-center gap-2">
                       <BereichDot href={child.href} />
@@ -323,11 +323,11 @@ function MegaPanel({ id, item, news, onNavigate }: { id: string; item: NavItem; 
               <Link
                 href={child.href}
                 aria-current={child.href === pathname ? 'page' : undefined}
-                className="group -mx-4 flex items-start gap-4 px-4 py-3 transition-colors hover:bg-paper"
+                className="group -mx-3 flex items-start gap-4 rounded-tile p-3 transition-colors hover:bg-paper"
               >
                 {/* Icon in der Bereichsfarbe (data-bereich am li), ersetzt dann den Farbpunkt */}
                 {child.icon && (
-                  <span className="flex size-11 shrink-0 items-center justify-center bg-red text-white">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-inner bg-red text-white">
                     <Icon name={child.icon} className="size-6" />
                   </span>
                 )}
