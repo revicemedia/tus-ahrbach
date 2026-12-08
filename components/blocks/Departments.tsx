@@ -35,10 +35,10 @@ export default async function Departments({ block }: { block: DepartmentsBlock }
                 <span className="mb-auto flex size-12 items-center justify-center rounded-inner bg-red text-white">
                   <Icon name={department.icon} className="size-7" />
                 </span>
+                {/* gleiche Abstände zwischen den drei Zeilen: Titel ohne Zeilenabstand, darüber und darunter je mt-3 */}
                 <p className="text-xs font-semibold tracking-[0.25em] text-white/70 uppercase">{count} Teams & Gruppen</p>
-                <h3 className="mt-2 text-3xl font-extrabold tracking-tight text-white uppercase">{department.name}</h3>
-                <p className="mt-3 text-sm/6 text-white/80">{department.tagline}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
+                <h3 className="mt-3 text-3xl/none font-extrabold tracking-tight text-white uppercase">{department.name}</h3>
+                <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white">
                   Mehr erfahren
                   <Icon name="arrow_forward" className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>

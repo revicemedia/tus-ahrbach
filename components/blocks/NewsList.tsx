@@ -18,7 +18,10 @@ export default async function NewsList({ block }: { block: NewsListBlock }) {
         action={block.showAllLink && <ActionLink link={{ label: 'Alle Beiträge', href: '/aktuelles' }} variant="text" />}
       />
       {block.searchable ? (
-        <NewsSearch items={posts.map((post) => ({ key: post.slug, text: searchText(post), card: <NewsCard post={post} /> }))} />
+        <NewsSearch
+          items={posts.map((post) => ({ key: post.slug, text: searchText(post), category: post.category, card: <NewsCard post={post} /> }))}
+          categories={Object.entries(newsCategoryLabels).map(([key, label]) => ({ key, label }))}
+        />
       ) : (
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
