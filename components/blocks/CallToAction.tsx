@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import PhotoCredit from '@/components/ui/PhotoCredit'
 import { ActionLinks } from '@/components/ui/ActionLink'
+import Reveal from '@/components/ui/Reveal'
 import type { CallToActionBlock } from '@/lib/cms/types'
 
 // Bild läuft weich in die Bandfarbe aus: Maske mit mehreren Stufen statt harter Verlaufskante
@@ -12,9 +13,17 @@ export default function CallToAction({ block }: { block: CallToActionBlock }) {
   return (
     <section data-bereich={block.bereich} className={`relative isolate overflow-hidden ${red ? 'bg-red' : 'bg-navy'}`}>
       {block.image && (
-        <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-1/2 lg:block" style={{ maskImage: FADE, WebkitMaskImage: FADE }}>
-          <Image alt="" src={block.image.url} fill sizes="50vw" style={{ objectPosition: block.image.focus }} className="object-cover" />
-        </div>
+        // Foto gleitet beim Hineinscrollen von rechts herein
+        <Reveal>
+          <div
+            aria-hidden="true"
+            data-reveal="right"
+            className="absolute inset-y-0 right-0 -z-10 hidden w-1/2 lg:block"
+            style={{ maskImage: FADE, WebkitMaskImage: FADE }}
+          >
+            <Image alt="" src={block.image.url} fill sizes="50vw" style={{ objectPosition: block.image.focus }} className="object-cover" />
+          </div>
+        </Reveal>
       )}
       <PhotoCredit image={block.image} className="right-2 bottom-2 hidden lg:block" />
       {block.highlight && !block.image && (

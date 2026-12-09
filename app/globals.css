@@ -101,3 +101,38 @@ html {
     opacity: 0;
   }
 }
+
+/* Scroll-Animationen (components/ui/Reveal.tsx). Versteckt wird erst, wenn das Skript bereit ist (data-reveal-ready),
+   animiert erst danach (data-reveal-animate). --reveal-i staffelt, was gleichzeitig sichtbar wird.
+   transform statt translate: Tailwinds translate-/scale-Klassen nutzen eigene Eigenschaften und bleiben unberührt. */
+/* Standard-Versatz; Reveal überschreibt ihn per stagger. Muss hier stehen, sonst kürzt der CSS-Optimierer die Variable weg. */
+:root {
+  --reveal-step: 110ms;
+}
+[data-reveal-ready] [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+[data-reveal-ready] [data-reveal='left']:not([data-revealed]) {
+  transform: translateX(-2rem);
+}
+[data-reveal-ready] [data-reveal='right']:not([data-revealed]) {
+  transform: translateX(4rem);
+}
+/* versetzter roter Rahmen: liegt erst deckungsgleich hinter dem Bild und rutscht dann nach rechts unten */
+[data-reveal-ready] [data-reveal='frame']:not([data-revealed]) {
+  opacity: 0;
+  transform: translate(-0.75rem, -0.75rem);
+}
+[data-reveal-animate] [data-reveal] {
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--reveal-i, 0) * var(--reveal-step));
+}
+[data-reveal-animate] [data-reveal='frame'] {
+  transition-delay: 250ms;
+}
+[data-reveal-animate] [data-reveal='right'] {
+  transition-duration: 1.2s;
+}

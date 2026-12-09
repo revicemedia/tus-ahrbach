@@ -1,3 +1,4 @@
+import CountUp from '@/components/ui/CountUp'
 import type { StatsBlock } from '@/lib/cms/types'
 
 export default function Stats({ block }: { block: StatsBlock }) {
@@ -7,7 +8,9 @@ export default function Stats({ block }: { block: StatsBlock }) {
         {block.items.map((item) => (
           <div key={item.label} className="flex flex-col-reverse gap-1 py-8 lg:px-8 lg:first:pl-0">
             <dt className="text-sm text-slate-blue">{item.label}</dt>
-            <dd className="text-4xl font-extrabold tracking-tight text-navy">{item.value}</dd>
+            <dd className="text-4xl font-extrabold tracking-tight text-navy">
+              <CountUp value={item.value} />
+            </dd>
           </div>
         ))}
       </dl>
