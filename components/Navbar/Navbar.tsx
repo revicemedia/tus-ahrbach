@@ -82,7 +82,7 @@ export default function Navbar({ navigation, cta, latestNews }: { navigation: Na
                   <Link
                     href={item.href}
                     aria-current={isActive(item, pathname) ? 'page' : undefined}
-                    className="block px-3 py-2 text-sm font-semibold text-navy uppercase transition-colors hover:text-red aria-[current]:text-red"
+                    className="block px-2 py-2 text-sm font-semibold whitespace-nowrap text-navy uppercase transition-colors hover:text-red aria-[current]:text-red xl:px-3"
                   >
                     {item.label}
                   </Link>
@@ -92,7 +92,7 @@ export default function Navbar({ navigation, cta, latestNews }: { navigation: Na
           </ul>
 
           <div className="hidden lg:block">
-            <Link href={cta.href} className="rounded-btn bg-red px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy">
+            <Link href={cta.href} className="rounded-btn bg-red px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-navy">
               {cta.label}
             </Link>
           </div>
@@ -127,7 +127,7 @@ export default function Navbar({ navigation, cta, latestNews }: { navigation: Na
 
           <nav aria-label="Mobil" className="flex flex-1 flex-col px-6 py-6">
             <ul className="divide-y divide-line">
-              {navigation.map((item) =>
+              {navigation.flatMap((item) => (item.flatOnMobile && item.children ? item.children : [item])).map((item) =>
                 item.children ? (
                   <MobileSection
                     key={item.label}
@@ -275,7 +275,7 @@ function Dropdown({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => onOpenChange(!open)}
-        className={`flex items-center gap-1 px-3 py-2 text-sm font-semibold uppercase transition-colors hover:text-red ${active || open ? 'text-red' : 'text-navy'}`}
+        className={`flex items-center gap-1 px-2 py-2 text-sm font-semibold whitespace-nowrap uppercase transition-colors hover:text-red xl:px-3 ${active || open ? 'text-red' : 'text-navy'}`}
       >
         {item.label}
         <Icon name="keyboard_arrow_down" className={`size-5 transition-transform ${open ? 'rotate-180' : ''}`} />

@@ -27,6 +27,8 @@ export const site: SiteSettings = {
       label: 'Abteilungen',
       href: '/#abteilungen',
       mega: true,
+      // mobil ohne Überpunkt: Fußball, Handball, Tanzen & Turnen stehen dort direkt in der Liste
+      flatOnMobile: true,
       children: [
         { label: 'Fußball', href: '/fussball', icon: 'soccer_player', description: 'Bambini bis Alte Herren, Frauen und Mädchen' },
         { label: 'Handball', href: '/handball', icon: 'sports_handball', description: 'Minis, Jugend, Frauen und Herren' },

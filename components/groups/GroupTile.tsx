@@ -3,12 +3,10 @@ import PhotoCredit from '@/components/ui/PhotoCredit'
 import Link from 'next/link'
 import Icon, { type IconName } from '@/components/Icon/Icon'
 import type { Group } from '@/lib/cms/types'
-import { coachLabel, groupCoaches } from '@/lib/format'
 
 // Kachel einer Mannschaft auf der Abteilungsseite, führt zur Teamseite
 export default function GroupTile({ group, fallbackIcon }: { group: Group; fallbackIcon: IconName }) {
   const facts = [group.ageLabel, group.league].filter(Boolean)
-  const lead = groupCoaches(group.coaches)[0]?.coaches[0]
 
   return (
     <article data-bereich={group.department} className="group relative flex h-full flex-col overflow-hidden rounded-tile border border-line bg-white transition-colors hover:border-navy">
@@ -43,25 +41,12 @@ export default function GroupTile({ group, fallbackIcon }: { group: Group; fallb
         </h3>
         {facts.length > 0 && <p className="mt-1 text-sm text-slate-blue">{facts.join(' · ')}</p>}
 
-        {/* Trainingszeiten stehen bewusst nur auf der Teamseite */}
+        {/* Trainingszeiten und Trainerteam stehen bewusst nur auf der Teamseite */}
         <div className="mt-auto pt-5">
-          <div className="flex items-center justify-between gap-3 border-t border-line pt-4 text-sm">
-            {lead ? (
-              <p className="flex min-w-0 items-center gap-2 text-slate-blue">
-                <Icon name="person" className="size-4 shrink-0 text-navy/40" />
-                <span className="truncate">
-                  <span className="font-semibold text-navy">{lead.name}</span> ({coachLabel(lead)})
-                  {group.coaches.length > 1 && ` + ${group.coaches.length - 1}`}
-                </span>
-              </p>
-            ) : (
-              <span />
-            )}
-            <span className="flex shrink-0 items-center gap-1 font-semibold text-red">
-              Zum Team
-              <Icon name="arrow_forward" className="size-4 transition-transform group-hover:translate-x-1" />
-            </span>
-          </div>
+          <span className="flex items-center gap-1 border-t border-line pt-4 text-sm font-semibold text-red">
+            Zum Team
+            <Icon name="arrow_forward" className="size-4 transition-transform group-hover:translate-x-1" />
+          </span>
         </div>
       </div>
     </article>

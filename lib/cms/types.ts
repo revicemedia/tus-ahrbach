@@ -251,6 +251,8 @@ export type NavItem = {
   mega?: boolean
   // im Mega-Menü die neuesten News neben den Unterseiten zeigen
   featureNews?: boolean
+  // im mobilen Menü kein aufklappbarer Überpunkt: die Unterpunkte stehen direkt in der Liste
+  flatOnMobile?: boolean
 }
 
 export type SiteSettings = {
