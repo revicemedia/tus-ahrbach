@@ -71,9 +71,12 @@ function CupView({ data, ticks, stale }: { data: CupData; ticks: number; stale: 
   const dayGames = data.games.filter((game) => game.day === day && (!competition || game.competition === competition))
   const winners = data.competitions.filter((entry) => entry.podium?.length)
 
-  // Angeklicktes Team: seine Begegnungen werden im Spielplan hervorgehoben, die übrigen treten zurück
+  // Angeklicktes Team: im Spielplan stehen nur noch seine Begegnungen. Spielt es an diesem Tag bzw. in diesem
+  // Wettbewerb nicht, bleibt der ganze Spielplan stehen.
   const [selected, setSelected] = useState<Selected | null>(null)
-  const selectedGames = selected ? dayGames.filter((game) => involves(game, selected)).length : 0
+  const teamGames = selected ? dayGames.filter((game) => involves(game, selected)) : []
+  const selectedGames = teamGames.length
+  const listedGames = selectedGames > 0 ? teamGames : dayGames
   // Auf- und zugeklappte Tabellen; ohne eigene Wahl sind laufende Gruppen offen, beendete zu
   const [openTables, setOpenTables] = useState<Record<string, boolean>>({})
   const tableKey = (competitionId: string, group: string) => `${competitionId}-${group}`
@@ -232,18 +235,18 @@ function CupView({ data, ticks, stale }: { data: CupData; ticks: number; stale: 
             {selected && selectedGames > 0 ? (
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-navy bg-navy/5 px-4 py-2.5 text-sm text-navy">
                 <span>
-                  <b>{selected.team}</b> · {selectedGames} {selectedGames === 1 ? 'Spiel' : 'Spiele'} hervorgehoben
+                  <b>{selected.team}</b> · {selectedGames} {selectedGames === 1 ? 'Spiel' : 'Spiele'}
                 </span>
                 <button type="button" onClick={() => setSelected(null)} className="ml-auto inline-flex items-center gap-1 font-semibold hover:text-red">
                   <Icon name="close" className="size-4" />
-                  Aufheben
+                  Alle Spiele
                 </button>
               </div>
             ) : (
-              <p className="mt-2 text-sm text-slate-blue">Tipp: Tippe auf ein Team, um seine Begegnungen hervorzuheben.</p>
+              <p className="mt-2 text-sm text-slate-blue">Tipp: Tippe auf ein Team, um nur seine Spiele zu sehen.</p>
             )}
             <ul className="mt-4 divide-y divide-line border-y border-line">
-              {dayGames.map((game) => (
+              {listedGames.map((game) => (
                 <GameRow
                   key={game.id}
                   game={game}
@@ -374,15 +377,13 @@ function GameRow({
   const draw = !!finished && !homeWins && !awayWins
   // Ergebnisfarbe: live rot, Sieger dunkel, Verlierer grau, Unentschieden beide dunkel
   const scoreClass = (wins: boolean) => (live ? 'text-red' : wins || draw ? 'text-navy' : 'text-slate-blue')
-  // Hervorhebung bei ausgewähltem Team: eigene Spiele markiert, alle anderen blass
-  const highlighted = !!selected && involves(game, selected)
-  const faded = !!selected && !highlighted
+  // Bei ausgewähltem Team stehen nur dessen Spiele in der Liste, markiert wird nur sein Name
   const team = selected?.competition === game.competition ? selected.team : null
   return (
     <li
       className={`grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 py-3 transition-opacity ${
-        live ? '-mx-3 border-l-2 border-l-red bg-red/5 px-3' : highlighted ? '-mx-3 border-l-2 border-l-navy bg-navy/5 px-3' : ''
-      } ${faded ? 'opacity-35' : game.status === 'cancelled' ? 'opacity-50' : ''}`}
+        live ? '-mx-3 border-l-2 border-l-red bg-red/5 px-3' : ''
+      } ${game.status === 'cancelled' ? 'opacity-50' : ''}`}
     >
       <div className="text-sm tabular-nums">
         <p className="font-bold text-navy">{game.time ?? '–'}</p>
